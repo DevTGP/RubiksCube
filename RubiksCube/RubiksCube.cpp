@@ -11,6 +11,7 @@
 #include "TestCubie.h"
 #include "TestKey.h"
 #include "TestMouse.h"
+#include "TestTexture.h"
 
 // Collection of test cases.
 GameInterface gDummyInterface;
@@ -20,6 +21,7 @@ TestCubie gTestCubie;
 TestCompoundCube gTestCompoundCube;
 TestKey gTestKey;
 TestMouse gTestMouse;
+TestTexture gTestTexture;
 
 
 GameInterface* gUsedInterface;
@@ -62,7 +64,6 @@ GLFWwindow* InitializeSystem()
     glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE);
 
     glEnable(GL_CULL_FACE);
-    glEnable(GL_FRONT);
 
     gUsedInterface->Initialize(window);
 
@@ -119,7 +120,8 @@ int main()
     // gUsedInterface = &gTestCubie;
     // gUsedInterface = &gTestCompoundCube;
     // gUsedInterface = &gTestKey;
-    gUsedInterface = &gTestMouse;
+    // gUsedInterface = &gTestMouse;
+    gUsedInterface = &gTestTexture;
 
     GLFWwindow* window = InitializeSystem();
     RunCoreLoop(window);

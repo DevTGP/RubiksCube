@@ -149,6 +149,7 @@
         <ClCompile Include="TestGlm.cpp"/>
         <ClCompile Include="TestKey.cpp"/>
         <ClCompile Include="TestMouse.cpp"/>
+        <ClCompile Include="TestTexture.cpp"/>
         <ClCompile Include="TestTriangle.cpp"/>
     </ItemGroup>
     <ItemGroup>
@@ -162,6 +163,7 @@
         <ClInclude Include="TestGlm.h"/>
         <ClInclude Include="TestKey.h"/>
         <ClInclude Include="TestMouse.h"/>
+        <ClInclude Include="TestTexture.h"/>
         <ClInclude Include="TestTriangle.h"/>
     </ItemGroup>
     <ItemGroup>
@@ -179,6 +181,19 @@
     </ItemGroup>
     <ItemGroup>
         <CopyFileToFolders Include="FColor.glsl">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </CopyFileToFolders>
+    </ItemGroup>
+    <ItemGroup>
+        <CopyFileToFolders Include="Texture.jpg">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </CopyFileToFolders>
+    </ItemGroup>
+    <ItemGroup>
+        <CopyFileToFolders Include="FTexture.glsl">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </CopyFileToFolders>
+        <CopyFileToFolders Include="VTexture.glsl">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </CopyFileToFolders>
     </ItemGroup>
