@@ -3,8 +3,9 @@
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 
-void APIENTRY openGLDebugCallback(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length,
-                                  const GLchar *message, const void *userData)
+void APIENTRY openGLDebugCallback(GLenum source, GLenum type, GLuint id, GLenum severity,
+                                  [[maybe_unused]] GLsizei length, const GLchar *message,
+                                  [[maybe_unused]] const void *userData)
 {
     if (severity == GL_DEBUG_SEVERITY_NOTIFICATION)
         return;
@@ -61,7 +62,7 @@ void run_core_loop(GLFWwindow *window)
 
         int screenWidth, screenHeight;
         glfwGetFramebufferSize(window, &screenWidth, &screenHeight);
-        float aspectRatio = static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
+        [[maybe_unused]] float aspectRatio = static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
 
         glViewport(0, 0, screenWidth, screenHeight);
         glEnable(GL_DEPTH_TEST);
