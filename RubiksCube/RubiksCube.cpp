@@ -1,30 +1,8 @@
-// #include "GameInterface.h"
-// #include "TestGlm.h"
-
 #include <iostream>
 #define GLEW_STATIC
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 
-// #include "TestCompoundCube.h"
-// #include "TestTriangle.h"
-// #include "TestCubie.h"
-// #include "TestKey.h"
-// #include "TestMouse.h"
-// #include "TestTexture.h"
-//
-// // Collection of test cases.
-// GameInterface gDummyInterface;
-// TestGlm gTestGlm;
-// TestTriangle gTestTriangle;
-// TestCubie gTestCubie;
-// TestCompoundCube gTestCompoundCube;
-// TestKey gTestKey;
-// TestMouse gTestMouse;
-// TestTexture gTestTexture;
-
-
-// GameInterface* gUsedInterface;
 
 void APIENTRY openGLDebugCallback(
     GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const GLchar* message, const void* userData)
