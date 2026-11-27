@@ -22,6 +22,7 @@
         <ClCompile Include="app\Application.cpp"/>
         <ClCompile Include="game\Game.cpp"/>
         <ClCompile Include="helper\HelperUtil.cpp"/>
+        <ClCompile Include="helper\ShaderUtil.cpp"/>
         <ClCompile Include="RubiksCube.cpp"/>
     </ItemGroup>
     <ItemGroup>
@@ -34,6 +35,7 @@
         <ClInclude Include="app\Application.h"/>
         <ClInclude Include="game\Game.h"/>
         <ClInclude Include="helper\HelperUtil.h"/>
+        <ClInclude Include="helper\ShaderUtil.h"/>
     </ItemGroup>
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>
