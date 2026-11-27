@@ -1,26 +1,7 @@
 #include "Application.h"
 
 #include <algorithm>
-#include <iostream>
-
-void APIENTRY openGLDebugCallback(GLenum source, GLenum type, GLuint id, GLenum severity,
-                                  [[maybe_unused]] GLsizei length, const GLchar *message,
-                                  [[maybe_unused]] const void *userData)
-{
-    if (severity == GL_DEBUG_SEVERITY_NOTIFICATION)
-        return;
-
-    std::cerr << "|''''''''''   OpenGL Debug Message   ''''''''''|\n";
-    std::cerr << "| Message : " << message << "\n";
-    std::cerr << "| Source  : " << source << "\n";
-    std::cerr << "| Type    : " << type << "\n";
-    std::cerr << "| ID      : " << id << "\n";
-    std::cerr << "| Severity: " << severity << "\n";
-    std::cerr << "|______________________________________________|\n";
-
-    if (severity == GL_DEBUG_SEVERITY_HIGH)
-        std::cerr << "Critical Bug Detected\n";
-}
+#include "../helper/HelperUtil.h"
 
 void Application::initializeSystem()
 {
@@ -38,7 +19,7 @@ void Application::initializeSystem()
 
     glEnable(GL_DEBUG_OUTPUT);
     glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
-    glDebugMessageCallback(openGLDebugCallback, nullptr);
+    glDebugMessageCallback(HelperUtil::openGLDebugCallback, nullptr);
     glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE);
 
     glEnable(GL_CULL_FACE);

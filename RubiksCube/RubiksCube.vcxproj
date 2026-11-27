@@ -20,6 +20,7 @@
     </ItemGroup>
     <ItemGroup>
         <ClCompile Include="app\Application.cpp"/>
+        <ClCompile Include="helper\HelperUtil.cpp"/>
         <ClCompile Include="RubiksCube.cpp"/>
     </ItemGroup>
     <ItemGroup>
@@ -30,9 +31,7 @@
     </ItemGroup>
     <ItemGroup>
         <ClInclude Include="app\Application.h"/>
-    </ItemGroup>
-    <ItemGroup>
-        <Folder Include="helper\"/>
+        <ClInclude Include="helper\HelperUtil.h"/>
     </ItemGroup>
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>
