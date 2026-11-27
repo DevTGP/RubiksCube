@@ -10,8 +10,6 @@ void Application::initializeSystem()
     glewInit();
     enableDebug();
 
-    glEnable(GL_CULL_FACE);
-
     m_game->initialize(m_window);
 }
 
@@ -34,6 +32,7 @@ void Application::runSystemLoop() const
         glViewport(0, 0, screenWidth, screenHeight);
         glEnable(GL_DEPTH_TEST);
         glDepthFunc(GL_LEQUAL);
+        glEnable(GL_CULL_FACE);
 
         glClearColor(.0f, .0f, .0f, .0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
