@@ -5,31 +5,17 @@
 
 void Application::initializeSystem()
 {
-    glfwInit();
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-    glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, true);
-
-    GLFWwindow *window = glfwCreateWindow(1024, 768, "Rubik's Cube", nullptr, nullptr);
-    glfwMakeContextCurrent(window);
-
+    initializeGLFW(1024, 768, "Rubik's Cube");
     glewExperimental = GL_TRUE;
     glewInit();
-
-    glEnable(GL_DEBUG_OUTPUT);
-    glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
-    glDebugMessageCallback(HelperUtil::openGLDebugCallback, nullptr);
-    glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE);
+    enableDebug();
 
     glEnable(GL_CULL_FACE);
 
     // gUsedInterface->Initialize(window);
-
-    m_window = window;
 }
 
-void Application::runSystemLoop()
+void Application::runSystemLoop() const
 {
     double lastTime = glfwGetTime();
     double timeDifference = 0.0;
@@ -67,4 +53,24 @@ void Application::shutdownSystem()
 {
     // gUsedInterface->ClearResources();
     glfwTerminate();
+}
+
+void Application::initializeGLFW(const int width, const int height, const char *title)
+{
+    glfwInit();
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, true);
+
+    m_window = glfwCreateWindow(width, height, title, nullptr, nullptr);
+    glfwMakeContextCurrent(m_window);
+}
+
+void Application::enableDebug()
+{
+    glEnable(GL_DEBUG_OUTPUT);
+    glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
+    glDebugMessageCallback(HelperUtil::openGLDebugCallback, nullptr);
+    glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE);
 }
