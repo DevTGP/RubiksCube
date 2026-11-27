@@ -1,0 +1,16 @@
+---
+Language: Cpp
+BasedOnStyle: Microsoft
+IndentWidth: 4
+InsertNewlineAtEOF: true   # needs clang-format 16 or newer
+AllowShortFunctionsOnASingleLine: Empty   # void f() {} instead of an empty block over three lines
+IncludeCategories:
+  - Regex: '^<GL/glew\.h>'  # GLEW must come before any other OpenGL header
+    Priority: 1
+  - Regex: '^<.*'
+    Priority: 2
+  - Regex: '^".*'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 4
+...

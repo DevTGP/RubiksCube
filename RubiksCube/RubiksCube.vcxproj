@@ -22,7 +22,11 @@
         <ClCompile Include="RubiksCube.cpp"/>
     </ItemGroup>
     <ItemGroup>
-      <Content Include="app\.git-lock" />
+        <Content Include=".clang-format"/>
+        <Content Include=".clang-tidy"/>
+        <Content Include=".editorconfig"/>
+        <Content Include=".gitattributes"/>
+        <Content Include="app\.git-lock"/>
     </ItemGroup>
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>

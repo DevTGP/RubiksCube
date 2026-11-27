@@ -3,9 +3,8 @@
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 
-
-void APIENTRY openGLDebugCallback(
-    GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const GLchar* message, const void* userData)
+void APIENTRY openGLDebugCallback(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length,
+                                  const GLchar *message, const void *userData)
 {
     if (severity == GL_DEBUG_SEVERITY_NOTIFICATION)
         return;
@@ -18,11 +17,11 @@ void APIENTRY openGLDebugCallback(
     std::cerr << "| Severity: " << severity << "\n";
     std::cerr << "|______________________________________________|\n";
 
-    if (severity == GL_DEBUG_SEVERITY_HIGH) std::cerr << "Critical Bug Detected\n";
+    if (severity == GL_DEBUG_SEVERITY_HIGH)
+        std::cerr << "Critical Bug Detected\n";
 }
 
-
-GLFWwindow* InitializeSystem()
+GLFWwindow *InitializeSystem()
 {
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
@@ -30,7 +29,7 @@ GLFWwindow* InitializeSystem()
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, true);
 
-    GLFWwindow* window = glfwCreateWindow(1024, 768, "Rubik's Cube", nullptr, nullptr);
+    GLFWwindow *window = glfwCreateWindow(1024, 768, "Rubik's Cube", nullptr, nullptr);
     glfwMakeContextCurrent(window);
 
     glewExperimental = GL_TRUE;
@@ -48,7 +47,7 @@ GLFWwindow* InitializeSystem()
     return window;
 }
 
-void RunCoreLoop(GLFWwindow* window)
+void run_core_loop(GLFWwindow *window)
 {
     double lastTime = glfwGetTime();
     double timeDifference = 0.0;
@@ -82,13 +81,11 @@ void RunCoreLoop(GLFWwindow* window)
     }
 }
 
-
-void ShutdownSystem()
+void shutdownSystem()
 {
     // gUsedInterface->ClearResources();
     glfwTerminate();
 }
-
 
 int main()
 {
@@ -101,7 +98,7 @@ int main()
     // gUsedInterface = &gTestMouse;
     // gUsedInterface = &gTestTexture;
 
-    GLFWwindow* window = InitializeSystem();
-    RunCoreLoop(window);
-    ShutdownSystem();
+    GLFWwindow *window = InitializeSystem();
+    run_core_loop(window);
+    shutdownSystem();
 }

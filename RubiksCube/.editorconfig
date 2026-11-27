@@ -1,0 +1,30 @@
+# Basic text rules for all IDEs (VS Code with the EditorConfig extension, Visual Studio, CLion, Rider).
+# C++ formatting is done by clang-format (.clang-format). end_of_line matches .gitattributes.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{bat,cmd,ps1}]
+end_of_line = crlf
+
+# Two trailing spaces are a line break in Markdown
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+# Third-party code is never changed
+[external/**]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

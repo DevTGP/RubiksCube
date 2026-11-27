@@ -1,0 +1,30 @@
+# Line endings: always LF in the repository and in the working copy,
+# so Windows and Linux checkouts produce identical files and diffs
+* text=auto eol=lf
+
+# Source and config files
+*.cpp text
+*.h text
+*.hpp text
+*.glsl text
+*.cmake text
+CMakeLists.txt text
+*.json text
+*.md text
+
+# Windows-only scripts need CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets, never touched by line ending conversion
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.bmp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary
