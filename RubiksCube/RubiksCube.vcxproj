@@ -19,6 +19,7 @@
         </ProjectConfiguration>
     </ItemGroup>
     <ItemGroup>
+        <ClCompile Include="app\Application.cpp"/>
         <ClCompile Include="RubiksCube.cpp"/>
     </ItemGroup>
     <ItemGroup>
@@ -26,7 +27,12 @@
         <Content Include=".clang-tidy"/>
         <Content Include=".editorconfig"/>
         <Content Include=".gitattributes"/>
-        <Content Include="app\.git-lock"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ClInclude Include="app\Application.h"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Folder Include="helper\"/>
     </ItemGroup>
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>
