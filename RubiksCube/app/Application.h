@@ -4,16 +4,19 @@
 
 #include <GLFW/glfw3.h>
 
+#include "../game/Game.h"
+
 class Application
 {
   public:
     void initializeSystem();
     void runSystemLoop() const;
-    static void shutdownSystem();
+    void shutdownSystem() const;
 
   private:
     void initializeGLFW(int width, int height, const char *title);
     static void enableDebug();
 
     GLFWwindow *m_window = nullptr;
+    Game *m_game{};
 };

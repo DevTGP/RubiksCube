@@ -12,7 +12,7 @@ void Application::initializeSystem()
 
     glEnable(GL_CULL_FACE);
 
-    // gUsedInterface->Initialize(window);
+    m_game->initialize(m_window);
 }
 
 void Application::runSystemLoop() const
@@ -25,7 +25,7 @@ void Application::runSystemLoop() const
         glfwPollEvents();
 
         timeDifference = std::min(0.1, timeDifference);
-        // gUsedInterface->Update(timeDifference);
+        m_game->update(timeDifference);
 
         int screenWidth, screenHeight;
         glfwGetFramebufferSize(m_window, &screenWidth, &screenHeight);
@@ -39,7 +39,7 @@ void Application::runSystemLoop() const
         glClearColor(.4f, .15f, .6f, .0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        // gUsedInterface->Render(aspectRatio);
+        m_game->render(aspectRatio);
         glfwSwapBuffers(m_window);
         glfwSwapInterval(1);
 
@@ -49,9 +49,9 @@ void Application::runSystemLoop() const
     }
 }
 
-void Application::shutdownSystem()
+void Application::shutdownSystem() const
 {
-    // gUsedInterface->ClearResources();
+    m_game->clearResources();
     glfwTerminate();
 }
 

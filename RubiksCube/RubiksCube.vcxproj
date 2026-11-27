@@ -20,6 +20,7 @@
     </ItemGroup>
     <ItemGroup>
         <ClCompile Include="app\Application.cpp"/>
+        <ClCompile Include="game\Game.cpp"/>
         <ClCompile Include="helper\HelperUtil.cpp"/>
         <ClCompile Include="RubiksCube.cpp"/>
     </ItemGroup>
@@ -31,6 +32,7 @@
     </ItemGroup>
     <ItemGroup>
         <ClInclude Include="app\Application.h"/>
+        <ClInclude Include="game\Game.h"/>
         <ClInclude Include="helper\HelperUtil.h"/>
     </ItemGroup>
     <PropertyGroup Label="Globals">
