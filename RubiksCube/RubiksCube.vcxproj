@@ -138,65 +138,6 @@
             <AdditionalDependencies>glfw3.lib;opengl32.lib;Winmm.lib;glew32s.lib;%(AdditionalDependencies)</AdditionalDependencies>
         </Link>
     </ItemDefinitionGroup>
-    <ItemGroup>
-        <ClCompile Include="CubieRenderer.cpp"/>
-        <ClCompile Include="InputSystem.cpp"/>
-        <ClCompile Include="KeyObserver.cpp"/>
-        <ClCompile Include="RubiksCube.cpp"/>
-        <ClCompile Include="ShaderUtil.cpp"/>
-        <ClCompile Include="TestCompoundCube.cpp"/>
-        <ClCompile Include="TestCubie.cpp"/>
-        <ClCompile Include="TestGlm.cpp"/>
-        <ClCompile Include="TestKey.cpp"/>
-        <ClCompile Include="TestMouse.cpp"/>
-        <ClCompile Include="TestTexture.cpp"/>
-        <ClCompile Include="TestTriangle.cpp"/>
-    </ItemGroup>
-    <ItemGroup>
-        <ClInclude Include="CubieRenderer.h"/>
-        <ClInclude Include="GameInterface.h"/>
-        <ClInclude Include="InputSystem.h"/>
-        <ClInclude Include="KeyObserver.h"/>
-        <ClInclude Include="ShaderUtil.h"/>
-        <ClInclude Include="TestCompoundCube.h"/>
-        <ClInclude Include="TestCubie.h"/>
-        <ClInclude Include="TestGlm.h"/>
-        <ClInclude Include="TestKey.h"/>
-        <ClInclude Include="TestMouse.h"/>
-        <ClInclude Include="TestTexture.h"/>
-        <ClInclude Include="TestTriangle.h"/>
-    </ItemGroup>
-    <ItemGroup>
-        <CopyFileToFolders Include="FSimple.glsl">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </CopyFileToFolders>
-        <CopyFileToFolders Include="VSimple.glsl">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </CopyFileToFolders>
-    </ItemGroup>
-    <ItemGroup>
-        <CopyFileToFolders Include="VColor.glsl">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </CopyFileToFolders>
-    </ItemGroup>
-    <ItemGroup>
-        <CopyFileToFolders Include="FColor.glsl">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </CopyFileToFolders>
-    </ItemGroup>
-    <ItemGroup>
-        <CopyFileToFolders Include="Texture.jpg">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </CopyFileToFolders>
-    </ItemGroup>
-    <ItemGroup>
-        <CopyFileToFolders Include="FTexture.glsl">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </CopyFileToFolders>
-        <CopyFileToFolders Include="VTexture.glsl">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </CopyFileToFolders>
-    </ItemGroup>
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
     <ImportGroup Label="ExtensionTargets">
     </ImportGroup>
