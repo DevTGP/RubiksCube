@@ -29,23 +29,22 @@ void Application::runSystemLoop() const
 
         int screenWidth, screenHeight;
         glfwGetFramebufferSize(m_window, &screenWidth, &screenHeight);
-        [[maybe_unused]] float aspectRatio = static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
+        [[maybe_unused]] const float ASPECT_RATIO = static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
 
         glViewport(0, 0, screenWidth, screenHeight);
         glEnable(GL_DEPTH_TEST);
         glDepthFunc(GL_LEQUAL);
 
-        // glClearColor(.0f, .0f, .0f, .0f);
-        glClearColor(.4f, .15f, .6f, .0f);
+        glClearColor(.0f, .0f, .0f, .0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        m_game->render(aspectRatio);
+        m_game->render(ASPECT_RATIO);
         glfwSwapBuffers(m_window);
         glfwSwapInterval(1);
 
-        double currentTime = glfwGetTime();
-        timeDifference = currentTime - lastTime;
-        lastTime = currentTime;
+        const double CURRENT_TIME = glfwGetTime();
+        timeDifference = CURRENT_TIME - lastTime;
+        lastTime = CURRENT_TIME;
     }
 }
 
