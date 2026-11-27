@@ -1,5 +1,6 @@
 #pragma once
 #define GLEW_STATIC
+// ReSharper disable once CppUnusedIncludeDirective
 #include <GL/glew.h>
 
 #include <GLFW/glfw3.h>
