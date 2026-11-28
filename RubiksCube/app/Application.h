@@ -19,5 +19,5 @@ class Application
     static void enableDebug();
 
     GLFWwindow *m_window = nullptr;
-    Game *m_game{};
+    std::unique_ptr<Game> m_game = nullptr;
 };

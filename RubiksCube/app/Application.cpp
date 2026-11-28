@@ -10,6 +10,7 @@ void Application::initializeSystem()
     glewInit();
     enableDebug();
 
+    m_game = std::make_unique<Game>();
     m_game->initialize(m_window);
 }
 
