@@ -10,6 +10,7 @@
 #include "TestCubie.h"
 #include "TestKey.h"
 #include "TestMouse.h"
+#include "TestSound.h"
 #include "TestTexture.h"
 #include "TestTextureCubie.h"
 #include "TestTriangle.h"
@@ -23,6 +24,7 @@ TestCompoundCube gTestCompoundCube;
 TestKey gTestKey;
 TestMouse gTestMouse;
 TestTexture gTestTexture;
+TestSound gTestSound;
 TestTextureCubie gTestTextureCubie;
 
 GameInterface *gUsedInterface;
@@ -119,7 +121,8 @@ int main() {
   // gUsedInterface = &gTestKey;
   // gUsedInterface = &gTestMouse;
   // gUsedInterface = &gTestTexture;
-  gUsedInterface = &gTestTextureCubie;
+  gUsedInterface = &gTestSound;
+  // gUsedInterface = &gTestTextureCubie;
 
   GLFWwindow *window = InitializeSystem();
   RunCoreLoop(window);

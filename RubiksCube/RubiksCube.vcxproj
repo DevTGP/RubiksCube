@@ -150,6 +150,7 @@
         <ClCompile Include="TestGlm.cpp"/>
         <ClCompile Include="TestKey.cpp"/>
         <ClCompile Include="TestMouse.cpp"/>
+        <ClCompile Include="TestSound.cpp" />
         <ClCompile Include="TestTexture.cpp"/>
         <ClCompile Include="TestTextureCubie.cpp"/>
         <ClCompile Include="TestTriangle.cpp"/>
@@ -166,6 +167,7 @@
         <ClInclude Include="TestGlm.h"/>
         <ClInclude Include="TestKey.h"/>
         <ClInclude Include="TestMouse.h"/>
+        <ClInclude Include="TestSound.h" />
         <ClInclude Include="TestTexture.h"/>
         <ClInclude Include="TestTextureCubie.h"/>
         <ClInclude Include="TestTriangle.h"/>
@@ -213,6 +215,11 @@
         <CopyFileToFolders Include="Template.jpg">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </CopyFileToFolders>
+    </ItemGroup>
+    <ItemGroup>
+      <CopyFileToFolders Include="cat.wav">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </CopyFileToFolders>
     </ItemGroup>
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
     <ImportGroup Label="ExtensionTargets">
