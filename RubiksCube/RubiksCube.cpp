@@ -7,11 +7,12 @@
 #include <GLFW/glfw3.h>
 
 #include "TestCompoundCube.h"
-#include "TestTriangle.h"
 #include "TestCubie.h"
 #include "TestKey.h"
 #include "TestMouse.h"
 #include "TestTexture.h"
+#include "TestTextureCubie.h"
+#include "TestTriangle.h"
 
 // Collection of test cases.
 GameInterface gDummyInterface;
@@ -22,108 +23,105 @@ TestCompoundCube gTestCompoundCube;
 TestKey gTestKey;
 TestMouse gTestMouse;
 TestTexture gTestTexture;
+TestTextureCubie gTestTextureCubie;
 
+GameInterface *gUsedInterface;
 
-GameInterface* gUsedInterface;
+void APIENTRY openGLDebugCallback(GLenum source, GLenum type, GLuint id,
+                                  GLenum severity, GLsizei length,
+                                  const GLchar *message, const void *userData) {
+  if (severity == GL_DEBUG_SEVERITY_NOTIFICATION)
+    return;
 
-void APIENTRY openGLDebugCallback(
-    GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const GLchar* message, const void* userData)
-{
-    if (severity == GL_DEBUG_SEVERITY_NOTIFICATION)
-        return;
+  std::cerr << "|''''''''''   OpenGL Debug Message   ''''''''''|\n";
+  std::cerr << "| Message : " << message << "\n";
+  std::cerr << "| Source  : " << source << "\n";
+  std::cerr << "| Type    : " << type << "\n";
+  std::cerr << "| ID      : " << id << "\n";
+  std::cerr << "| Severity: " << severity << "\n";
+  std::cerr << "|______________________________________________|\n";
 
-    std::cerr << "|''''''''''   OpenGL Debug Message   ''''''''''|\n";
-    std::cerr << "| Message : " << message << "\n";
-    std::cerr << "| Source  : " << source << "\n";
-    std::cerr << "| Type    : " << type << "\n";
-    std::cerr << "| ID      : " << id << "\n";
-    std::cerr << "| Severity: " << severity << "\n";
-    std::cerr << "|______________________________________________|\n";
-
-    if (severity == GL_DEBUG_SEVERITY_HIGH) std::cerr << "Critical Bug Detected\n";
+  if (severity == GL_DEBUG_SEVERITY_HIGH)
+    std::cerr << "Critical Bug Detected\n";
 }
 
+GLFWwindow *InitializeSystem() {
+  glfwInit();
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+  glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, true);
 
-GLFWwindow* InitializeSystem()
-{
-    glfwInit();
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-    glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, true);
+  GLFWwindow *window =
+      glfwCreateWindow(1024, 768, "Rubik's Cube", nullptr, nullptr);
+  glfwMakeContextCurrent(window);
 
-    GLFWwindow* window = glfwCreateWindow(1024, 768, "Rubik's Cube", nullptr, nullptr);
-    glfwMakeContextCurrent(window);
+  glewExperimental = GL_TRUE;
+  glewInit();
 
-    glewExperimental = GL_TRUE;
-    glewInit();
+  glEnable(GL_DEBUG_OUTPUT);
+  glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
+  glDebugMessageCallback(openGLDebugCallback, nullptr);
+  glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr,
+                        GL_TRUE);
 
-    glEnable(GL_DEBUG_OUTPUT);
-    glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
-    glDebugMessageCallback(openGLDebugCallback, nullptr);
-    glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE);
+  glEnable(GL_CULL_FACE);
 
-    glEnable(GL_CULL_FACE);
+  gUsedInterface->Initialize(window);
 
-    gUsedInterface->Initialize(window);
-
-    return window;
+  return window;
 }
 
-void RunCoreLoop(GLFWwindow* window)
-{
-    double lastTime = glfwGetTime();
-    double timeDifference = 0.0;
+void RunCoreLoop(GLFWwindow *window) {
+  double lastTime = glfwGetTime();
+  double timeDifference = 0.0;
 
-    while (!glfwWindowShouldClose(window))
-    {
-        glfwPollEvents();
+  while (!glfwWindowShouldClose(window)) {
+    glfwPollEvents();
 
-        timeDifference = std::min(0.1, timeDifference);
-        gUsedInterface->Update(timeDifference);
+    timeDifference = std::min(0.1, timeDifference);
+    gUsedInterface->Update(timeDifference);
 
-        int screenWidth, screenHeight;
-        glfwGetFramebufferSize(window, &screenWidth, &screenHeight);
-        float aspectRatio = static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
+    int screenWidth, screenHeight;
+    glfwGetFramebufferSize(window, &screenWidth, &screenHeight);
+    float aspectRatio =
+        static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
 
-        glViewport(0, 0, screenWidth, screenHeight);
-        glEnable(GL_DEPTH_TEST);
-        glDepthFunc(GL_LEQUAL);
+    glViewport(0, 0, screenWidth, screenHeight);
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LEQUAL);
 
-        // glClearColor(.0f, .0f, .0f, .0f);
-        glClearColor(.4f, .15f, .6f, .0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    // glClearColor(.0f, .0f, .0f, .0f);
+    glClearColor(.4f, .15f, .6f, .0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        gUsedInterface->Render(aspectRatio);
-        glfwSwapBuffers(window);
-        glfwSwapInterval(1);
+    gUsedInterface->Render(aspectRatio);
+    glfwSwapBuffers(window);
+    glfwSwapInterval(1);
 
-        double currentTime = glfwGetTime();
-        timeDifference = currentTime - lastTime;
-        lastTime = currentTime;
-    }
+    double currentTime = glfwGetTime();
+    timeDifference = currentTime - lastTime;
+    lastTime = currentTime;
+  }
 }
 
-
-void ShutdownSystem()
-{
-    gUsedInterface->ClearResources();
-    glfwTerminate();
+void ShutdownSystem() {
+  gUsedInterface->ClearResources();
+  glfwTerminate();
 }
 
+int main() {
+  // gUsedInterface = &gDummyInterface;
+  // gUsedInterface = &gTestGlm;
+  // gUsedInterface = &gTestTriangle;
+  // gUsedInterface = &gTestCubie;
+  // gUsedInterface = &gTestCompoundCube;
+  // gUsedInterface = &gTestKey;
+  // gUsedInterface = &gTestMouse;
+  // gUsedInterface = &gTestTexture;
+  gUsedInterface = &gTestTextureCubie;
 
-int main()
-{
-    // gUsedInterface = &gDummyInterface;
-    // gUsedInterface = &gTestGlm;
-    // gUsedInterface = &gTestTriangle;
-    // gUsedInterface = &gTestCubie;
-    // gUsedInterface = &gTestCompoundCube;
-    // gUsedInterface = &gTestKey;
-    // gUsedInterface = &gTestMouse;
-    gUsedInterface = &gTestTexture;
-
-    GLFWwindow* window = InitializeSystem();
-    RunCoreLoop(window);
-    ShutdownSystem();
+  GLFWwindow *window = InitializeSystem();
+  RunCoreLoop(window);
+  ShutdownSystem();
 }

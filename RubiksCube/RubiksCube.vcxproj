@@ -139,6 +139,7 @@
         </Link>
     </ItemDefinitionGroup>
     <ItemGroup>
+        <ClCompile Include="CubieTextureRenderer.cpp"/>
         <ClCompile Include="CubieRenderer.cpp"/>
         <ClCompile Include="InputSystem.cpp"/>
         <ClCompile Include="KeyObserver.cpp"/>
@@ -150,9 +151,11 @@
         <ClCompile Include="TestKey.cpp"/>
         <ClCompile Include="TestMouse.cpp"/>
         <ClCompile Include="TestTexture.cpp"/>
+        <ClCompile Include="TestTextureCubie.cpp"/>
         <ClCompile Include="TestTriangle.cpp"/>
     </ItemGroup>
     <ItemGroup>
+        <ClInclude Include="CubieTextureRenderer.h"/>
         <ClInclude Include="CubieRenderer.h"/>
         <ClInclude Include="GameInterface.h"/>
         <ClInclude Include="InputSystem.h"/>
@@ -164,6 +167,7 @@
         <ClInclude Include="TestKey.h"/>
         <ClInclude Include="TestMouse.h"/>
         <ClInclude Include="TestTexture.h"/>
+        <ClInclude Include="TestTextureCubie.h"/>
         <ClInclude Include="TestTriangle.h"/>
     </ItemGroup>
     <ItemGroup>
@@ -194,6 +198,19 @@
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </CopyFileToFolders>
         <CopyFileToFolders Include="VTexture.glsl">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </CopyFileToFolders>
+    </ItemGroup>
+    <ItemGroup>
+        <CopyFileToFolders Include="FColorTexture.glsl">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </CopyFileToFolders>
+        <CopyFileToFolders Include="VColorTexture.glsl">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </CopyFileToFolders>
+    </ItemGroup>
+    <ItemGroup>
+        <CopyFileToFolders Include="Template.jpg">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </CopyFileToFolders>
     </ItemGroup>
