@@ -8,7 +8,7 @@
 
 void TestAlSound::Initialize(GLFWwindow* window)
 {
-	m_input_system.SetWindow(window);
+	m_input_system.setWindow(window);
 	m_input_system.ObserveKey(GLFW_KEY_UP);
 	m_input_system.ObserveKey(GLFW_KEY_DOWN);
 
