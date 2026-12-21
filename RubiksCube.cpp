@@ -1,4 +1,3 @@
-#define GLEW_STATIC
 #include "logic/Application.h"
 #include "logic/Game.h"
 

@@ -1,7 +1,6 @@
 ﻿#include "Application.h"
 
 #include <algorithm>
-#include <GL/glew.h>
 
 #include "../util/Debug.h"
 
@@ -14,7 +13,7 @@ void Application::InitializeSystem()
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, true);
 
-    window = glfwCreateWindow(1024, 768, "Rubik's Cube", nullptr, nullptr);
+    window = glfwCreateWindow(1024, 768, "Minecraft's Cube", nullptr, nullptr);
     glfwMakeContextCurrent(window);
 
     glewExperimental = GL_TRUE;
