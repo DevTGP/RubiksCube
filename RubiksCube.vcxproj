@@ -71,16 +71,16 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\glm;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
+    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\glm;$(SolutionDir)\external\stb;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\glm;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
+    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\glm;$(SolutionDir)\external\stb;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\glm;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
+    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\glm;$(SolutionDir)\external\stb;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\glm;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
+    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\glm;$(SolutionDir)\external\stb;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
