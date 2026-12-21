@@ -71,16 +71,16 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include</ExternalIncludePath>
+    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include</ExternalIncludePath>
+    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include</ExternalIncludePath>
+    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include</ExternalIncludePath>
+    <ExternalIncludePath>/external:I;$(ExternalIncludePath);$(SolutionDir)\external\glew\include;$(SolutionDir)\external\glfw\include;$(SolutionDir)\external\openal-soft-1.25.2-bin\include;$(SolutionDir)\external\dr_libs</ExternalIncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -96,8 +96,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(SolutionDir)\external\glew\lib\Release\x64;$(SolutionDir)\external\glfw\lib-vc2017</AdditionalLibraryDirectories>
-      <AdditionalDependencies>%(AdditionalDependencies);opengl32.lib;glew32s.lib;glfw3.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)\external\glew\lib\Release\x64;$(SolutionDir)\external\glfw\lib-vc2017;$(SolutionDir)\..\ExternalResources\openal-soft-1.25.2-bin\libs\Win64</AdditionalLibraryDirectories>
+      <AdditionalDependencies>%(AdditionalDependencies);opengl32.lib;glew32s.lib;glfw3.lib;OpenAL32.lib</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -116,8 +116,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(SolutionDir)\external\glew\lib\Release\x64;$(SolutionDir)\external\glfw\lib-vc2017</AdditionalLibraryDirectories>
-      <AdditionalDependencies>%(AdditionalDependencies);opengl32.lib;glew32s.lib;glfw3.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)\external\glew\lib\Release\x64;$(SolutionDir)\external\glfw\lib-vc2017;$(SolutionDir)\..\ExternalResources\openal-soft-1.25.2-bin\libs\Win64</AdditionalLibraryDirectories>
+      <AdditionalDependencies>%(AdditionalDependencies);opengl32.lib;glew32s.lib;glfw3.lib;OpenAL32.lib</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -134,8 +134,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(SolutionDir)\external\glew\lib\Release\x64;$(SolutionDir)\external\glfw\lib-vc2017</AdditionalLibraryDirectories>
-      <AdditionalDependencies>%(AdditionalDependencies);opengl32.lib;glew32s.lib;glfw3.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)\external\glew\lib\Release\x64;$(SolutionDir)\external\glfw\lib-vc2017;$(SolutionDir)\..\ExternalResources\openal-soft-1.25.2-bin\libs\Win64</AdditionalLibraryDirectories>
+      <AdditionalDependencies>%(AdditionalDependencies);opengl32.lib;glew32s.lib;glfw3.lib;OpenAL32.lib</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -154,8 +154,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(SolutionDir)\external\glew\lib\Release\x64;$(SolutionDir)\external\glfw\lib-vc2017</AdditionalLibraryDirectories>
-      <AdditionalDependencies>%(AdditionalDependencies);opengl32.lib;glew32s.lib;glfw3.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)\external\glew\lib\Release\x64;$(SolutionDir)\external\glfw\lib-vc2017;$(SolutionDir)\..\ExternalResources\openal-soft-1.25.2-bin\libs\Win64</AdditionalLibraryDirectories>
+      <AdditionalDependencies>%(AdditionalDependencies);opengl32.lib;glew32s.lib;glfw3.lib;OpenAL32.lib</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
