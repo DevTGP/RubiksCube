@@ -3,9 +3,9 @@
 #include <iostream>
 
 
-void APIENTRY Debug::OpenGLDebugCallback(GLenum source, GLenum type, GLuint id,
-                                         GLenum severity, GLsizei length,
-                                         const GLchar* message, const void* userData)
+void Debug::OpenGLDebugCallback(const GLenum source, const GLenum type, const GLuint id,
+                                const GLenum severity, [[maybe_unused]] GLsizei length,
+                                const GLchar* message, [[maybe_unused]] const void* userData)
 {
     if (severity == GL_DEBUG_SEVERITY_NOTIFICATION)
         return;
