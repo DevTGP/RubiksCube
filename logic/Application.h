@@ -21,5 +21,5 @@ protected:
     virtual void ClearResources() = 0;
 
 private:
-    GLFWwindow* window = nullptr;
+    GLFWwindow* m_window = nullptr;
 };

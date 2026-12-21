@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-#include "../util/Debug.h"
+#include "util/Debug.h"
 
 
 void Application::InitializeSystem()
@@ -13,8 +13,8 @@ void Application::InitializeSystem()
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, true);
 
-    window = glfwCreateWindow(1024, 768, "Minecraft's Cube", nullptr, nullptr);
-    glfwMakeContextCurrent(window);
+    m_window = glfwCreateWindow(1024, 768, "Minecraft Würfel", nullptr, nullptr);
+    glfwMakeContextCurrent(m_window);
 
     glewExperimental = GL_TRUE;
     glewInit();
@@ -27,7 +27,7 @@ void Application::InitializeSystem()
 
     glEnable(GL_CULL_FACE);
 
-    Initialize(window);
+    Initialize(m_window);
 }
 
 
@@ -36,7 +36,7 @@ void Application::RunCoreLoop()
     double lastTime = glfwGetTime();
     double timeDifference = 0.0;
 
-    while (!glfwWindowShouldClose(window))
+    while (!glfwWindowShouldClose(m_window))
     {
         glfwPollEvents();
 
@@ -44,7 +44,7 @@ void Application::RunCoreLoop()
         Update(timeDifference);
 
         int screenWidth, screenHeight;
-        glfwGetFramebufferSize(window, &screenWidth, &screenHeight);
+        glfwGetFramebufferSize(m_window, &screenWidth, &screenHeight);
         const float aspectRatio = static_cast<float>(screenWidth) / static_cast<float>(screenHeight);
 
         glViewport(0, 0, screenWidth, screenHeight);
@@ -56,7 +56,7 @@ void Application::RunCoreLoop()
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         Render(aspectRatio);
-        glfwSwapBuffers(window);
+        glfwSwapBuffers(m_window);
         glfwSwapInterval(1);
 
         double currentTime = glfwGetTime();

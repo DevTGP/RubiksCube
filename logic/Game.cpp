@@ -4,13 +4,13 @@
 Game::Game() : Application() {}
 
 
-void Game::Initialize(GLFWwindow* window) {}
+void Game::Initialize([[maybe_unused]] GLFWwindow* window) {}
 
 
-void Game::Update(GLdouble deltaTime) {}
+void Game::Update([[maybe_unused]] GLdouble deltaTime) {}
 
 
-void Game::Render(GLfloat aspectRatio) {}
+void Game::Render([[maybe_unused]] GLfloat aspectRatio) {}
 
 
 void Game::ClearResources() {}
