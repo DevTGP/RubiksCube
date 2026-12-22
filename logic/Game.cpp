@@ -4,7 +4,10 @@
 Game::Game() : Application() {}
 
 
-void Game::Initialize([[maybe_unused]] GLFWwindow* window) {}
+void Game::Initialize([[maybe_unused]] GLFWwindow* window)
+{
+    // m_compoundCube;
+}
 
 
 void Game::Update([[maybe_unused]] GLdouble deltaTime) {}
