@@ -164,10 +164,11 @@
         <ClCompile Include="rendering\CubieRenderer.cpp"/>
         <ClCompile Include="RubiksCube.cpp"/>
         <ClCompile Include="util\Debug.cpp"/>
+        <ClCompile Include="util\ShaderUtil.cpp"/>
     </ItemGroup>
     <ItemGroup>
-        <Content Include="assets\shader\fragment\.gitlock"/>
-        <Content Include="assets\shader\vertex\.gitlock"/>
+        <Content Include="assets\shader\fragment\default.glsl"/>
+        <Content Include="assets\shader\vertex\default.glsl"/>
         <Content Include="controls\.gitlock"/>
         <Content Include="external\.gitlock"/>
     </ItemGroup>
@@ -176,6 +177,7 @@
         <ClInclude Include="logic\Game.h"/>
         <ClInclude Include="rendering\CubieRenderer.h"/>
         <ClInclude Include="util\Debug.h"/>
+        <ClInclude Include="util\ShaderUtil.h"/>
     </ItemGroup>
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
     <ImportGroup Label="ExtensionTargets">
