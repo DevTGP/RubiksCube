@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include <vector>
+#define GLEW_STATIC
 #include <GL/glew.h>
 #include <glm/ext.hpp>
 
@@ -12,11 +13,11 @@ public:
     void ClearResources();
 
 private:
-    glm::vec3 m_translation{0.0f};
-    glm::quat m_orientation{};
-
     std::vector<float> m_verticesPosition;
     std::vector<float> m_verticesColor;
+
+    glm::vec3 m_translation{0.0f};
+    glm::quat m_orientation{};
 
     GLuint m_shaderProgram = 0;
     GLuint m_arrayBufferObject = 0;
