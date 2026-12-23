@@ -35,12 +35,15 @@ void CubieRenderer::Initialize()
 void CubieRenderer::Update([[maybe_unused]] double deltaTime) {}
 
 
-void CubieRenderer::Render(const glm::mat4& transformationMatrix)
+void CubieRenderer::Render()
 {
     glUseProgram(m_shaderProgram);
     glBindVertexArray(m_arrayBufferObject);
 
-    glUniformMatrix4fv(m_transformLocation, 1, GL_FALSE, glm::value_ptr(transformationMatrix));
+    glm::mat4 modelMatrix = glm::translate(glm::mat4(1.0f), m_translation);
+    modelMatrix *= glm::mat4_cast(m_orientation);
+
+    glUniformMatrix4fv(m_transformLocation, 1, GL_FALSE, glm::value_ptr(modelMatrix));
     glDrawArrays(GL_TRIANGLES, 0, 6 * 6);
 
     glBindVertexArray(0);
@@ -56,9 +59,9 @@ void CubieRenderer::ClearResources()
 }
 
 
-void CubieRenderer::SetPosition(const int x, const int y, const int z)
+void CubieRenderer::SetPosition(const int x, const int y, const int z, float multiplier)
 {
-    m_translation = glm::vec3(x, y, z);
+    m_translation = glm::vec3(x, y, z) * multiplier;
 }
 
 

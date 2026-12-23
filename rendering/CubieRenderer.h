@@ -10,10 +10,10 @@ public:
     CubieRenderer() = default;
     void Initialize();
     void Update(double deltaTime);
-    void Render(const glm::mat4& transformationMatrix);
+    void Render();
     void ClearResources();
 
-    void SetPosition(int x, int y, int z);
+    void SetPosition(int x, int y, int z, float multiplier);
     void CreateMesh();
 
 private:
