@@ -17,7 +17,7 @@ protected:
 
     GLuint m_matricesUbo = 0;
 
-    float rotationSpeed = 30.0f;
+    float rotationSpeed = 75.0f;
     GLFWwindow* m_window = nullptr;
 
     CubieRenderer m_compoundCube[3][3][3]{};

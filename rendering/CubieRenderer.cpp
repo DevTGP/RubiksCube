@@ -109,20 +109,18 @@ void CubieRenderer::AddSidePosition(int sideType, int direction)
 
 void CubieRenderer::AddSideColor(int sideType, int direction)
 {
-    // constexpr glm::vec3 c[6] = {
-    // glm::vec3{0.0f, 1.0f, 0.0f},
-    // glm::vec3{1.0f, 0.0f, 0.0f},
-    // glm::vec3{1.0f, 1.0f, 1.0f},
-    // glm::vec3{1.0f, 0.0f, 1.0f},
-    // glm::vec3{1.0f, 1.0f, 0.0f},
-    // glm::vec3{0.0f, 0.5f, 0.5f},
-    // };
-    auto color = glm::vec3(0.0f);
-    float baseColor = (direction == -1) ? 0.5f : 1.0f;
-    color[sideType] = baseColor;
-
-    // color = c[(sideType + 1) * direction + 3];
+    constexpr glm::vec3 c[6] = {
+        glm::vec3{0.0f, 0.0f, 1.0f}, // blue
+        glm::vec3{1.0f, 1.0f, 1.0f}, // white
+        glm::vec3{1.0f, 0.5f, 0.0f}, // orange
+        glm::vec3{0.0f, 1.0f, 0.0f}, // green
+        glm::vec3{1.0f, 1.0f, 0.0f}, // yellow
+        glm::vec3{1.0f, 0.0f, 0.0f}, // red
+    };
+    int index = direction = direction == -1 ? 0 : 1;
+    index *= 3;
+    index += sideType;
 
     for (auto _ : {1, 2, 3, 4, 5, 6})
-        m_verticesColor.push_back(color);
+        m_verticesColor.push_back(c[index]);
 }
