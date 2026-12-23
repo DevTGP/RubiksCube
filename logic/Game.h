@@ -1,4 +1,7 @@
 ﻿#pragma once
+#include <map>
+#include <memory>
+
 #include "Application.h"
 #include "rendering/CubieRenderer.h"
 
@@ -14,13 +17,16 @@ protected:
     void Render(GLfloat aspectRatio) override;
     void ClearResources() override;
     void UpdateGlobalMatrix(float aspectRatio);
+    bool IsKeyPressed(int key);
+    void LogicRotate();
 
+    std::map<int, bool> m_keyStates{};
     GLuint m_matricesUbo = 0;
 
     float rotationSpeed = 75.0f;
     GLFWwindow* m_window = nullptr;
 
-    CubieRenderer m_compoundCube[3][3][3]{};
+    std::shared_ptr<CubieRenderer> m_compoundCube[3][3][3]{};
     glm::mat4 m_cubeRotation{1.0f};
     glm::quat m_cameraOrientation{1.0f, 0.0f, 0.0f, 0.0f};
     glm::vec3 m_cameraTranslation{0.0f, 0.0f, 8.0f};

@@ -16,17 +16,18 @@ public:
     void SetPosition(int x, int y, int z, float multiplier);
     void CreateMesh();
 
+    glm::vec3 m_translation{0.0f};
+    glm::quat m_orientation{1.0f,0.0f,0.0f,0.0f};
+
 private:
     void AddSidePosition(int sideType, int direction);
     void AddSideColor(int sideType, int direction);
 
     float m_offset = 0.5f;
 
-    std::vector<glm::vec3> m_verticesPosition;
-    std::vector<glm::vec3> m_verticesColor;
+    std::vector<glm::vec3> m_verticesPosition{};
+    std::vector<glm::vec3> m_verticesColor{};
 
-    glm::vec3 m_translation{0.0f};
-    glm::quat m_orientation{};
 
     GLuint m_shaderProgram = 0;
     GLuint m_arrayBufferObject = 0;

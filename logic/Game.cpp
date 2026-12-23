@@ -1,5 +1,7 @@
 ﻿#include "Game.h"
 
+#include <iostream>
+
 
 Game::Game() : Application() {}
 
@@ -22,10 +24,10 @@ void Game::Initialize([[maybe_unused]] GLFWwindow* window)
         {
             for (int z : {0, 1, 2})
             {
-                m_compoundCube[x][y][z] = CubieRenderer();
-                m_compoundCube[x][y][z].SetPosition(x - 1, y - 1, z - 1, 1.05f);
-                m_compoundCube[x][y][z].CreateMesh();
-                m_compoundCube[x][y][z].Initialize();
+                m_compoundCube[x][y][z] = std::make_shared<CubieRenderer>();
+                m_compoundCube[x][y][z]->SetPosition(x - 1, y - 1, z - 1, 1.05f);
+                m_compoundCube[x][y][z]->CreateMesh();
+                m_compoundCube[x][y][z]->Initialize();
             }
         }
     }
@@ -64,6 +66,94 @@ void Game::Update(GLdouble deltaTime)
         m_cubeRotation = glm::rotate(m_cubeRotation, -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
                                      glm::vec3(0.0f, 0.0f, 1.0f));
     }
+
+
+    // logic
+    if (IsKeyPressed(GLFW_KEY_KP_6))
+    {
+        LogicRotate();
+    }
+}
+
+void Game::LogicRotate()
+{
+    auto rot = std::vector{
+        std::pair(0, 0),
+        std::pair(0, 2),
+        std::pair(2, 2),
+        std::pair(2, 0)
+    };
+
+    std::shared_ptr<CubieRenderer> temp = nullptr;
+    glm::vec3 lastPosition{};
+    glm::vec3 newPosition{};
+
+    for (int i = 0; i < 5; i++)
+    {
+        if (i == 0)
+        {
+            temp = m_compoundCube[0][rot[i].first][rot[i].second];
+            newPosition = m_compoundCube[0][rot[i].first][rot[i].second]->m_translation;
+            m_compoundCube[0][rot[i].first][rot[i].second] = nullptr;
+        }
+        else if (i == 4)
+        {
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second] = temp;
+            temp = nullptr;
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_translation = newPosition;
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation =
+                glm::rotate(m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation, glm::radians(90.0f),
+                            glm::vec3(1.0f, 0.0f, 0.0f));
+        }
+        else
+        {
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second] = m_compoundCube[0][rot[i].first][rot[i].second];
+            lastPosition = m_compoundCube[0][rot[i].first][rot[i].second]->m_translation;
+            m_compoundCube[0][rot[i].first][rot[i].second] = nullptr;
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_translation = newPosition;
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation =
+                glm::rotate(m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation, glm::radians(90.0f),
+                            glm::vec3(1.0f, 0.0f, 0.0f));
+            newPosition = lastPosition;
+        }
+    }
+
+    rot = std::vector{
+        std::pair(0, 1),
+        std::pair(1, 2),
+        std::pair(2, 1),
+        std::pair(1, 0)
+    };
+
+    for (int i = 0; i < 5; i++)
+    {
+        if (i == 0)
+        {
+            temp = m_compoundCube[0][rot[i].first][rot[i].second];
+            newPosition = m_compoundCube[0][rot[i].first][rot[i].second]->m_translation;
+            m_compoundCube[0][rot[i].first][rot[i].second] = nullptr;
+        }
+        else if (i == 4)
+        {
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second] = temp;
+            temp = nullptr;
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_translation = newPosition;
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation =
+                glm::rotate(m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation, glm::radians(90.0f),
+                            glm::vec3(1.0f, 0.0f, 0.0f));
+        }
+        else
+        {
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second] = m_compoundCube[0][rot[i].first][rot[i].second];
+            lastPosition = m_compoundCube[0][rot[i].first][rot[i].second]->m_translation;
+            m_compoundCube[0][rot[i].first][rot[i].second] = nullptr;
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_translation = newPosition;
+            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation =
+                glm::rotate(m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation, glm::radians(90.0f),
+                            glm::vec3(1.0f, 0.0f, 0.0f));
+            newPosition = lastPosition;
+        }
+    }
 }
 
 
@@ -77,10 +167,23 @@ void Game::Render(GLfloat aspectRatio)
         {
             for (int z : {0, 1, 2})
             {
-                m_compoundCube[x][y][z].Render(m_cubeRotation);
+                m_compoundCube[x][y][z]->Render(m_cubeRotation);
             }
         }
     }
+}
+
+bool Game::IsKeyPressed(const int key)
+{
+    if (glfwGetKey(m_window, key) == GLFW_PRESS && !m_keyStates[key])
+    {
+        m_keyStates[key] = true;
+        return true;
+    }
+    if (glfwGetKey(m_window, key) == GLFW_RELEASE)
+        m_keyStates[key] = false;
+
+    return false;
 }
 
 
