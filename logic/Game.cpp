@@ -6,7 +6,17 @@ Game::Game() : Application() {}
 
 void Game::Initialize([[maybe_unused]] GLFWwindow* window)
 {
-    // m_compoundCube;
+    for (int x : {0, 1, 2})
+    {
+        for (int y : {0, 1, 2})
+        {
+            for (int z : {0, 1, 2})
+            {
+                m_compoundCube[x][y][z] = CubieRenderer();
+                m_compoundCube[x][y][z].Initialize();
+            }
+        }
+    }
 }
 
 

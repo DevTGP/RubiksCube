@@ -5,7 +5,8 @@
 
 void CubieRenderer::Initialize()
 {
-    m_shaderProgram = ShaderUtil::CreateShaderProgram("VColor.glsl", "FColor.glsl");
+    m_shaderProgram = ShaderUtil::CreateShaderProgram("assets/shader/vertex/default.glsl",
+                                                      "assets/shader/fragment/default.glsl");
     m_transformLocation = glGetUniformLocation(m_shaderProgram, "transformation");
 
     glGenVertexArrays(1, &m_arrayBufferObject);
@@ -14,8 +15,7 @@ void CubieRenderer::Initialize()
     glBindVertexArray(m_arrayBufferObject);
 
     glBindBuffer(GL_ARRAY_BUFFER, m_vertexBufferObject[0]);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * m_verticesPosition.size(),
-                 m_verticesPosition.data(),
+    glBufferData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * m_verticesPosition.size(), m_verticesPosition.data(),
                  GL_STATIC_DRAW);
 
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
@@ -35,7 +35,7 @@ void CubieRenderer::Initialize()
 void CubieRenderer::Update([[maybe_unused]] double deltaTime) {}
 
 
-void CubieRenderer::Render([[maybe_unused]] const glm::mat4& transformationMatrix)
+void CubieRenderer::Render(const glm::mat4& transformationMatrix)
 {
     glUseProgram(m_shaderProgram);
     glBindVertexArray(m_arrayBufferObject);
