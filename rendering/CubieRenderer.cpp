@@ -35,13 +35,14 @@ void CubieRenderer::Initialize()
 void CubieRenderer::Update([[maybe_unused]] double deltaTime) {}
 
 
-void CubieRenderer::Render()
+void CubieRenderer::Render(glm::mat4& cubeRotation)
 {
     glUseProgram(m_shaderProgram);
     glBindVertexArray(m_arrayBufferObject);
 
     glm::mat4 modelMatrix = glm::translate(glm::mat4(1.0f), m_translation);
     modelMatrix *= glm::mat4_cast(m_orientation);
+    modelMatrix *= cubeRotation;
 
     glUniformMatrix4fv(m_transformLocation, 1, GL_FALSE, glm::value_ptr(modelMatrix));
     glDrawArrays(GL_TRIANGLES, 0, 6 * 6);

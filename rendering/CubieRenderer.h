@@ -10,7 +10,7 @@ public:
     CubieRenderer() = default;
     void Initialize();
     void Update(double deltaTime);
-    void Render();
+    void Render(glm::mat4& cubeRotation);
     void ClearResources();
 
     void SetPosition(int x, int y, int z, float multiplier);

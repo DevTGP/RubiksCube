@@ -6,6 +6,7 @@ Game::Game() : Application() {}
 
 void Game::Initialize([[maybe_unused]] GLFWwindow* window)
 {
+    m_window = window;
     constexpr GLuint MATRICES_BINDING = 0;
 
     glGenBuffers(1, &m_matricesUbo);
@@ -31,10 +32,17 @@ void Game::Initialize([[maybe_unused]] GLFWwindow* window)
 }
 
 
-void Game::Update([[maybe_unused]] GLdouble deltaTime) {}
+void Game::Update(GLdouble deltaTime)
+{
+    if (glfwGetKey(m_window, GLFW_KEY_D) == GLFW_PRESS)
+    {
+        m_cubeRotation = glm::rotate(m_cubeRotation, glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
+                                     glm::vec3(0.0f, 1.0f, 0.0f));
+    }
+}
 
 
-void Game::Render([[maybe_unused]] GLfloat aspectRatio)
+void Game::Render(GLfloat aspectRatio)
 {
     UpdateGlobalMatrix(aspectRatio);
 
@@ -44,7 +52,7 @@ void Game::Render([[maybe_unused]] GLfloat aspectRatio)
         {
             for (int z : {0, 1, 2})
             {
-                m_compoundCube[x][y][z].Render();
+                m_compoundCube[x][y][z].Render(m_cubeRotation);
             }
         }
     }
@@ -60,7 +68,7 @@ void Game::UpdateGlobalMatrix(const float aspectRatio)
 {
     const glm::mat4 PROJECTION_MATRIX = glm::perspective(glm::radians(45.0f), aspectRatio, 0.1f, 100.0f);
     const glm::mat4 VIEW_MATRIX =
-        glm::inverse(glm::translate(glm::mat4(1.0f), m_cubeTranslation) * glm::mat4_cast(m_cubeOrientation));
+        glm::inverse(glm::translate(glm::mat4(1.0f), m_cameraTranslation) * glm::mat4_cast(m_cameraOrientation));
 
     const glm::mat4 GLOBAL_MATRIX = PROJECTION_MATRIX * VIEW_MATRIX;
 
