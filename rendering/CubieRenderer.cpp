@@ -54,3 +54,72 @@ void CubieRenderer::ClearResources()
     glDeleteBuffers(2, m_vertexBufferObject);
     glDeleteProgram(m_shaderProgram);
 }
+
+
+void CubieRenderer::SetPosition(const int x, const int y, const int z)
+{
+    m_translation = glm::vec3(x, y, z);
+}
+
+
+void CubieRenderer::CreateMesh()
+{
+    for (int sideType = 0; sideType < 3; ++sideType)
+    {
+        for (int direction : {-1, 1})
+        {
+            AddSidePosition(sideType, direction);
+            AddSideColor(sideType, direction);
+        }
+    }
+}
+
+
+void CubieRenderer::AddSidePosition(int sideType, int direction)
+{
+    assert(sideType >= 0 && sideType <= 2);
+    glm::vec3 cornerPoints[2][2];
+
+    const int localXDim = (sideType + 1) % 3;
+    const int localYDim = (sideType + 2) % 3;
+
+    for (const int i : {0, 1})
+    {
+        for (const int j : {0, 1})
+        {
+            glm::vec3 localPoint(static_cast<float>(direction) * m_offset);
+            localPoint[localXDim] = ((2.0f * static_cast<float>(i) - 1.0f) * direction) * m_offset;
+            localPoint[localYDim] = (2.0f * static_cast<float>(j) - 1.0f) * m_offset;
+            cornerPoints[i][j] = localPoint;
+        }
+    }
+
+    m_verticesPosition.push_back(cornerPoints[0][0]);
+    m_verticesPosition.push_back(cornerPoints[1][0]);
+    m_verticesPosition.push_back(cornerPoints[0][1]);
+
+    m_verticesPosition.push_back(cornerPoints[1][0]);
+    m_verticesPosition.push_back(cornerPoints[1][1]);
+    m_verticesPosition.push_back(cornerPoints[0][1]);
+}
+
+
+void CubieRenderer::AddSideColor(int sideType, int direction)
+{
+    // constexpr glm::vec3 c[6] = {
+    // glm::vec3{0.0f, 1.0f, 0.0f},
+    // glm::vec3{1.0f, 0.0f, 0.0f},
+    // glm::vec3{1.0f, 1.0f, 1.0f},
+    // glm::vec3{1.0f, 0.0f, 1.0f},
+    // glm::vec3{1.0f, 1.0f, 0.0f},
+    // glm::vec3{0.0f, 0.5f, 0.5f},
+    // };
+    auto color = glm::vec3(0.0f);
+    float baseColor = (direction == -1) ? 0.5f : 1.0f;
+    color[sideType] = baseColor;
+
+    // color = c[(sideType + 1) * direction + 3];
+
+    for (auto _ : {1, 2, 3, 4, 5, 6})
+        m_verticesColor.push_back(color);
+}

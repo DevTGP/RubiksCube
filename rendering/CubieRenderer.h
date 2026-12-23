@@ -7,14 +7,23 @@
 class CubieRenderer
 {
 public:
+    CubieRenderer() = default;
     void Initialize();
     void Update(double deltaTime);
     void Render(const glm::mat4& transformationMatrix);
     void ClearResources();
 
+    void SetPosition(int x, int y, int z);
+    void CreateMesh();
+
 private:
-    std::vector<float> m_verticesPosition;
-    std::vector<float> m_verticesColor;
+    void AddSidePosition(int sideType, int direction);
+    void AddSideColor(int sideType, int direction);
+
+    float m_offset = 0.5f;
+
+    std::vector<glm::vec3> m_verticesPosition;
+    std::vector<glm::vec3> m_verticesColor;
 
     glm::vec3 m_translation{0.0f};
     glm::quat m_orientation{};
