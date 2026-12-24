@@ -71,12 +71,75 @@ void Game::Update(GLdouble deltaTime)
 
     // logic
     // Activate Reverse
-    if (IsKeyPressed(GLFW_KEY_KP_DECIMAL) == GLFW_PRESS || IsKeyPressed(GLFW_KEY_APOSTROPHE) == GLFW_PRESS ||
+    if (IsKeyPressed(GLFW_KEY_KP_DECIMAL) == GLFW_PRESS ||
+        IsKeyPressed(GLFW_KEY_APOSTROPHE) == GLFW_PRESS ||
         IsKeyPressed(GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
     {
         reversed = true;
     }
 
+    // Activate Middle
+    if (IsKeyPressed(GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS ||
+        IsKeyPressed(GLFW_KEY_KP_ENTER) == GLFW_PRESS ||
+        IsKeyPressed(GLFW_KEY_M) == GLFW_PRESS)
+    {
+        middle = true;
+    }
+
+    if (middle)
+    {
+        if (IsKeyPressed(GLFW_KEY_KP_4))
+        {
+            glm::vec3 rotation(0.0f, -1.0f, 0.0f);
+            if (reversed) rotation *= -1.0f;
+            LogicRotate(rotation, 1);
+            reversed = false;
+            middle = false;
+        }
+        if (IsKeyPressed(GLFW_KEY_KP_6))
+        {
+            glm::vec3 rotation(0.0f, 1.0f, 0.0f);
+            if (reversed) rotation *= -1.0f;
+            LogicRotate(rotation, 1);
+            reversed = false;
+            middle = false;
+        }
+
+        if (IsKeyPressed(GLFW_KEY_KP_8))
+        {
+            glm::vec3 rotation(-1.0f, 0.0f, 0.0f);
+            if (reversed) rotation *= -1.0f;
+            LogicRotate(rotation, 1);
+            reversed = false;
+            middle = false;
+        }
+        if (IsKeyPressed(GLFW_KEY_KP_2))
+        {
+            glm::vec3 rotation(1.0f, 0.0f, 0.0f);
+            if (reversed) rotation *= -1.0f;
+            LogicRotate(rotation, 1);
+            reversed = false;
+            middle = false;
+        }
+
+        if (IsKeyPressed(GLFW_KEY_KP_5))
+        {
+            glm::vec3 rotation(0.0f, 0.0f, -1.0f);
+            if (reversed) rotation *= -1.0f;
+            LogicRotate(rotation, 1);
+            reversed = false;
+            middle = false;
+        }
+        if (IsKeyPressed(GLFW_KEY_KP_0))
+        {
+            glm::vec3 rotation(0.0f, 0.0f, 1.0f);
+            if (reversed) rotation *= -1.0f;
+            LogicRotate(rotation, 1);
+            reversed = false;
+            middle = false;
+        }
+        return;
+    }
 
     // Left (L + L')
     if (IsKeyPressed(GLFW_KEY_KP_4))

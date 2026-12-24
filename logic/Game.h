@@ -27,6 +27,7 @@ protected:
     std::map<int, bool> m_keyStates{};
     GLuint m_matricesUbo = 0;
     bool reversed = false;
+    bool middle = false;
 
     float rotationSpeed = 75.0f;
     GLFWwindow* m_window = nullptr;
