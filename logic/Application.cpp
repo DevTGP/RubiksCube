@@ -12,6 +12,8 @@ void Application::InitializeSystem()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, true);
+    glfwWindowHint(GLFW_SAMPLES, 8);
+    glEnable(GL_MULTISAMPLE);
 
     m_window = glfwCreateWindow(1024, 768, "Minecraft Würfel", nullptr, nullptr);
     glfwMakeContextCurrent(m_window);
