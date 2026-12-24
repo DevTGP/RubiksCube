@@ -70,9 +70,65 @@ void Game::Update(GLdouble deltaTime)
 
 
     // logic
+    // Activate Reverse
+    if (IsKeyPressed(GLFW_KEY_KP_DECIMAL) == GLFW_PRESS || IsKeyPressed(GLFW_KEY_APOSTROPHE) == GLFW_PRESS)
+    {
+        reversed = true;
+    }
+
+
+    // Left (L + L')
+    if (IsKeyPressed(GLFW_KEY_KP_4))
+    {
+        glm::vec3 rotation(1.0f, 0.0f, 0.0f);
+        if (reversed) rotation *= -1.0f;
+        LogicRotate(rotation, 0);
+        reversed = false;
+    }
+
+    // Right (R + R')
     if (IsKeyPressed(GLFW_KEY_KP_6))
     {
-        LogicRotate();
+        glm::vec3 rotation(-1.0f, 0.0f, 0.0f);
+        if (reversed) rotation *= -1.0f;
+        LogicRotate(rotation, 2);
+        reversed = false;
+    }
+
+    // Up (U + U')
+    if (IsKeyPressed(GLFW_KEY_KP_8))
+    {
+        glm::vec3 rotation(0.0f, 1.0f, 0.0f);
+        if (reversed) rotation *= -1.0f;
+        LogicRotate(rotation, 2);
+        reversed = false;
+    }
+
+    // Down (D + D')
+    if (IsKeyPressed(GLFW_KEY_KP_2))
+    {
+        glm::vec3 rotation(0.0f, -1.0f, 0.0f);
+        if (reversed) rotation *= -1.0f;
+        LogicRotate(rotation, 0);
+        reversed = false;
+    }
+
+    // Front (F + F')
+    if (IsKeyPressed(GLFW_KEY_KP_5))
+    {
+        glm::vec3 rotation(0.0f, 0.0f, -1.0f);
+        if (reversed) rotation *= -1.0f;
+        LogicRotate(rotation, 2);
+        reversed = false;
+    }
+
+    // Back (B + B')
+    if (IsKeyPressed(GLFW_KEY_KP_0))
+    {
+        glm::vec3 rotation(0.0f, 0.0f, 1.0f);
+        if (reversed) rotation *= -1.0f;
+        LogicRotate(rotation, 0);
+        reversed = false;
     }
 }
 
@@ -143,11 +199,9 @@ std::pair<std::vector<std::tuple<int, int, int>>, std::vector<std::tuple<int, in
 }
 
 
-void Game::LogicRotate()
+void Game::LogicRotate(glm::vec3& rotation, int index)
 {
-    glm::vec3 rotation(0.0f, 1.0f, 0.0f);
-
-    auto rotations = GetRotationMap(rotation, 2);
+    auto rotations = GetRotationMap(rotation, index);
 
     Rotate(rotations.first, rotation);
     Rotate(rotations.second, rotation);

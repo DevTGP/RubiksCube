@@ -21,11 +21,12 @@ protected:
     bool IsKeyPressed(int key);
     std::pair<std::vector<std::tuple<int, int, int>>, std::vector<std::tuple<int, int, int>>> GetRotationMap(
         glm::vec3 rotation, int index);
-    void LogicRotate();
+    void LogicRotate(glm::vec3& rotation, int index);
     void Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation);
 
     std::map<int, bool> m_keyStates{};
     GLuint m_matricesUbo = 0;
+    bool reversed = false;
 
     float rotationSpeed = 75.0f;
     GLFWwindow* m_window = nullptr;
