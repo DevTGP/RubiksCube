@@ -39,12 +39,12 @@ void Game::Update(GLdouble deltaTime)
 {
     if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS)
     {
-        m_cubeRotation = glm::rotate(m_cubeRotation, -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
+        m_cubeRotation = glm::rotate(m_cubeRotation, glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
                                      glm::vec3(0.0f, 1.0f, 0.0f));
     }
     if (glfwGetKey(m_window, GLFW_KEY_D) == GLFW_PRESS)
     {
-        m_cubeRotation = glm::rotate(m_cubeRotation, glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
+        m_cubeRotation = glm::rotate(m_cubeRotation, -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
                                      glm::vec3(0.0f, 1.0f, 0.0f));
     }
     if (glfwGetKey(m_window, GLFW_KEY_W) == GLFW_PRESS)
