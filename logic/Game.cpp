@@ -25,7 +25,7 @@ void Game::Initialize([[maybe_unused]] GLFWwindow* window)
             for (int z : {0, 1, 2})
             {
                 m_compoundCube[x][y][z] = std::make_shared<CubieRenderer>();
-                m_compoundCube[x][y][z]->SetPosition(x - 1, y - 1, z - 1, 1.05f);
+                m_compoundCube[x][y][z]->SetPosition(x - 1, y - 1, z - 1, 1.02f);
                 m_compoundCube[x][y][z]->CreateMesh();
                 m_compoundCube[x][y][z]->Initialize();
             }
@@ -77,81 +77,68 @@ void Game::Update(GLdouble deltaTime)
 
 void Game::LogicRotate()
 {
-    auto rot = std::vector{
-        std::pair(0, 0),
-        std::pair(0, 2),
-        std::pair(2, 2),
-        std::pair(2, 0)
+    int i = 2;
+    auto edgeRot = std::vector{
+        std::tuple(i, 0, 0),
+        std::tuple(i, 0, 2),
+        std::tuple(i, 2, 2),
+        std::tuple(i, 2, 0)
     };
 
-    std::shared_ptr<CubieRenderer> temp = nullptr;
+    auto cornerRot = std::vector{
+        std::tuple(i, 0, 1),
+        std::tuple(i, 1, 2),
+        std::tuple(i, 2, 1),
+        std::tuple(i, 1, 0)
+    };
+    glm::vec3 rotation(1.0f, 0.0f, 0.0f);
+
+    Rotate(edgeRot, rotation);
+    Rotate(cornerRot, rotation);
+}
+
+
+void Game::Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation)
+{
+    std::shared_ptr<CubieRenderer> tempCubie = nullptr;
     glm::vec3 lastPosition{};
     glm::vec3 newPosition{};
 
     for (int i = 0; i < 5; i++)
     {
+        const int x = i == 4 ? 0 : std::get<0>(rot[i]);
+        const int y = i == 4 ? 0 : std::get<1>(rot[i]);
+        const int z = i == 4 ? 0 : std::get<2>(rot[i]);
+        const int prevX = i == 0 ? 0 : std::get<0>(rot[i - 1]);
+        const int prevY = i == 0 ? 0 : std::get<1>(rot[i - 1]);
+        const int prevZ = i == 0 ? 0 : std::get<2>(rot[i - 1]);
+
         if (i == 0)
         {
-            temp = m_compoundCube[0][rot[i].first][rot[i].second];
-            newPosition = m_compoundCube[0][rot[i].first][rot[i].second]->m_translation;
-            m_compoundCube[0][rot[i].first][rot[i].second] = nullptr;
+            newPosition = m_compoundCube[x][y][z]->m_translation;
+
+            tempCubie = m_compoundCube[x][y][z];
+            m_compoundCube[x][y][z] = nullptr;
         }
         else if (i == 4)
         {
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second] = temp;
-            temp = nullptr;
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_translation = newPosition;
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation =
-                glm::rotate(m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation, glm::radians(90.0f),
-                            glm::vec3(1.0f, 0.0f, 0.0f));
+            tempCubie->m_translation = newPosition;
+            tempCubie->m_orientation = glm::rotate(tempCubie->m_orientation, glm::radians(90.0f), rotation);
+
+            m_compoundCube[prevX][prevY][prevZ] = tempCubie;
+            tempCubie = nullptr;
         }
         else
         {
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second] = m_compoundCube[0][rot[i].first][rot[i].second];
-            lastPosition = m_compoundCube[0][rot[i].first][rot[i].second]->m_translation;
-            m_compoundCube[0][rot[i].first][rot[i].second] = nullptr;
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_translation = newPosition;
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation =
-                glm::rotate(m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation, glm::radians(90.0f),
-                            glm::vec3(1.0f, 0.0f, 0.0f));
+            lastPosition = m_compoundCube[x][y][z]->m_translation;
+            m_compoundCube[x][y][z]->m_translation = newPosition;
             newPosition = lastPosition;
-        }
-    }
 
-    rot = std::vector{
-        std::pair(0, 1),
-        std::pair(1, 2),
-        std::pair(2, 1),
-        std::pair(1, 0)
-    };
+            m_compoundCube[x][y][z]->m_orientation = glm::rotate(
+                m_compoundCube[x][y][z]->m_orientation, glm::radians(90.0f), rotation);
 
-    for (int i = 0; i < 5; i++)
-    {
-        if (i == 0)
-        {
-            temp = m_compoundCube[0][rot[i].first][rot[i].second];
-            newPosition = m_compoundCube[0][rot[i].first][rot[i].second]->m_translation;
-            m_compoundCube[0][rot[i].first][rot[i].second] = nullptr;
-        }
-        else if (i == 4)
-        {
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second] = temp;
-            temp = nullptr;
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_translation = newPosition;
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation =
-                glm::rotate(m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation, glm::radians(90.0f),
-                            glm::vec3(1.0f, 0.0f, 0.0f));
-        }
-        else
-        {
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second] = m_compoundCube[0][rot[i].first][rot[i].second];
-            lastPosition = m_compoundCube[0][rot[i].first][rot[i].second]->m_translation;
-            m_compoundCube[0][rot[i].first][rot[i].second] = nullptr;
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_translation = newPosition;
-            m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation =
-                glm::rotate(m_compoundCube[0][rot[i - 1].first][rot[i - 1].second]->m_orientation, glm::radians(90.0f),
-                            glm::vec3(1.0f, 0.0f, 0.0f));
-            newPosition = lastPosition;
+            m_compoundCube[prevX][prevY][prevZ] = m_compoundCube[x][y][z];
+            m_compoundCube[x][y][z] = nullptr;
         }
     }
 }

@@ -16,9 +16,11 @@ protected:
     void Update(GLdouble deltaTime) override;
     void Render(GLfloat aspectRatio) override;
     void ClearResources() override;
+
     void UpdateGlobalMatrix(float aspectRatio);
     bool IsKeyPressed(int key);
     void LogicRotate();
+    void Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation);
 
     std::map<int, bool> m_keyStates{};
     GLuint m_matricesUbo = 0;
