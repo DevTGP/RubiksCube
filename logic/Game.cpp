@@ -1,6 +1,7 @@
 ﻿#include "Game.h"
 
 #include <iostream>
+#include <variant>
 
 
 Game::Game() : Application() {}
@@ -75,26 +76,81 @@ void Game::Update(GLdouble deltaTime)
     }
 }
 
+
+std::pair<std::vector<std::tuple<int, int, int>>, std::vector<std::tuple<int, int, int>>> Game::GetRotationMap(
+    glm::vec3 rotation, int index)
+{
+    std::vector<std::tuple<int, int, int>> edgeRot{};
+    std::vector<std::tuple<int, int, int>> cornerRot{};
+
+    auto edgeRotHelper = std::vector{
+        std::tuple(0, 0),
+        std::tuple(0, 2),
+        std::tuple(2, 2),
+        std::tuple(2, 0)
+    };
+
+    auto cornerRotHelper = std::vector{
+        std::tuple(0, 1),
+        std::tuple(1, 2),
+        std::tuple(2, 1),
+        std::tuple(1, 0)
+    };
+
+    int xE, yE, zE;
+    int xC, yC, zC;
+    for (int i = 0; i < 4; i++)
+    {
+        if (rotation.x != 0.0f)
+        {
+            xE = index;
+            yE = std::get<0>(edgeRotHelper[i]);
+            zE = std::get<1>(edgeRotHelper[i]);
+            xC = index;
+            yC = std::get<0>(cornerRotHelper[i]);
+            zC = std::get<1>(cornerRotHelper[i]);
+        }
+        else if (rotation.y != 0.0f)
+        {
+            xE = std::get<0>(edgeRotHelper[i]);
+            yE = index;
+            zE = std::get<1>(edgeRotHelper[i]);
+            xC = std::get<0>(cornerRotHelper[i]);
+            yC = index;
+            zC = std::get<1>(cornerRotHelper[i]);
+        }
+        else
+        {
+            xE = std::get<0>(edgeRotHelper[i]);
+            yE = std::get<1>(edgeRotHelper[i]);
+            zE = index;
+            xC = std::get<0>(cornerRotHelper[i]);
+            yC = std::get<1>(cornerRotHelper[i]);
+            zC = index;
+        }
+        edgeRot.emplace_back(std::make_tuple(xE, yE, zE));
+        cornerRot.emplace_back(std::make_tuple(xC, yC, zC));
+    }
+
+    if (rotation.x < 0.0f || rotation.y > 0.0f || rotation.z < 0.0f)
+    {
+        std::reverse(edgeRot.begin(), edgeRot.end());
+        std::reverse(cornerRot.begin(), cornerRot.end());
+    }
+
+
+    return std::make_pair(edgeRot, cornerRot);
+}
+
+
 void Game::LogicRotate()
 {
-    int i = 2;
-    auto edgeRot = std::vector{
-        std::tuple(i, 0, 0),
-        std::tuple(i, 0, 2),
-        std::tuple(i, 2, 2),
-        std::tuple(i, 2, 0)
-    };
+    glm::vec3 rotation(0.0f, 1.0f, 0.0f);
 
-    auto cornerRot = std::vector{
-        std::tuple(i, 0, 1),
-        std::tuple(i, 1, 2),
-        std::tuple(i, 2, 1),
-        std::tuple(i, 1, 0)
-    };
-    glm::vec3 rotation(1.0f, 0.0f, 0.0f);
+    auto rotations = GetRotationMap(rotation, 2);
 
-    Rotate(edgeRot, rotation);
-    Rotate(cornerRot, rotation);
+    Rotate(rotations.first, rotation);
+    Rotate(rotations.second, rotation);
 }
 
 
