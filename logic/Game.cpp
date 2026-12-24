@@ -71,7 +71,8 @@ void Game::Update(GLdouble deltaTime)
 
     // logic
     // Activate Reverse
-    if (IsKeyPressed(GLFW_KEY_KP_DECIMAL) == GLFW_PRESS || IsKeyPressed(GLFW_KEY_APOSTROPHE) == GLFW_PRESS)
+    if (IsKeyPressed(GLFW_KEY_KP_DECIMAL) == GLFW_PRESS || IsKeyPressed(GLFW_KEY_APOSTROPHE) == GLFW_PRESS ||
+        IsKeyPressed(GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
     {
         reversed = true;
     }
@@ -233,7 +234,8 @@ void Game::Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::
         else if (i == 4)
         {
             tempCubie->m_translation = newPosition;
-            tempCubie->m_orientation = glm::rotate(tempCubie->m_orientation, glm::radians(90.0f), rotation);
+            tempCubie->m_orientation = glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(90.0f), rotation) *
+                tempCubie->m_orientation;
 
             m_compoundCube[prevX][prevY][prevZ] = tempCubie;
             tempCubie = nullptr;
@@ -245,7 +247,8 @@ void Game::Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::
             newPosition = lastPosition;
 
             m_compoundCube[x][y][z]->m_orientation = glm::rotate(
-                m_compoundCube[x][y][z]->m_orientation, glm::radians(90.0f), rotation);
+                glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(90.0f),
+                rotation) * m_compoundCube[x][y][z]->m_orientation;
 
             m_compoundCube[prevX][prevY][prevZ] = m_compoundCube[x][y][z];
             m_compoundCube[x][y][z] = nullptr;
