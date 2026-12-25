@@ -145,7 +145,8 @@ void Game::Update(GLdouble deltaTime)
     {
         if (IsKeyPressed(GLFW_KEY_KP_4))
         {
-            glm::vec3 rotation(0.0f, -1.0f, 0.0f);
+            glm::vec3 rotation = GetRotationAxis(1);
+            rotation *= -1.0f;
             if (reversed) rotation *= -1.0f;
             LogicRotate(rotation, 1);
             reversed = false;
@@ -153,7 +154,7 @@ void Game::Update(GLdouble deltaTime)
         }
         if (IsKeyPressed(GLFW_KEY_KP_6))
         {
-            glm::vec3 rotation(0.0f, 1.0f, 0.0f);
+            glm::vec3 rotation = GetRotationAxis(1);
             if (reversed) rotation *= -1.0f;
             LogicRotate(rotation, 1);
             reversed = false;
@@ -162,7 +163,8 @@ void Game::Update(GLdouble deltaTime)
 
         if (IsKeyPressed(GLFW_KEY_KP_8))
         {
-            glm::vec3 rotation(-1.0f, 0.0f, 0.0f);
+            glm::vec3 rotation = GetRotationAxis(0);
+            rotation *= -1.0f;
             if (reversed) rotation *= -1.0f;
             LogicRotate(rotation, 1);
             reversed = false;
@@ -170,7 +172,7 @@ void Game::Update(GLdouble deltaTime)
         }
         if (IsKeyPressed(GLFW_KEY_KP_2))
         {
-            glm::vec3 rotation(1.0f, 0.0f, 0.0f);
+            glm::vec3 rotation = GetRotationAxis(0);
             if (reversed) rotation *= -1.0f;
             LogicRotate(rotation, 1);
             reversed = false;
@@ -179,7 +181,8 @@ void Game::Update(GLdouble deltaTime)
 
         if (IsKeyPressed(GLFW_KEY_KP_5))
         {
-            glm::vec3 rotation(0.0f, 0.0f, -1.0f);
+            glm::vec3 rotation = GetRotationAxis(2);
+            rotation *= 1.0f;
             if (reversed) rotation *= -1.0f;
             LogicRotate(rotation, 1);
             reversed = false;
@@ -187,7 +190,7 @@ void Game::Update(GLdouble deltaTime)
         }
         if (IsKeyPressed(GLFW_KEY_KP_0))
         {
-            glm::vec3 rotation(0.0f, 0.0f, 1.0f);
+            glm::vec3 rotation = GetRotationAxis(2);
             if (reversed) rotation *= -1.0f;
             LogicRotate(rotation, 1);
             reversed = false;
