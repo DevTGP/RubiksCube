@@ -193,6 +193,7 @@ void Game::Update(GLdouble deltaTime)
             reversed = false;
             middle = false;
             isRotating = true;
+            return;
         }
         if (IsKeyPressed(GLFW_KEY_KP_6))
         {
@@ -202,6 +203,7 @@ void Game::Update(GLdouble deltaTime)
             reversed = false;
             middle = false;
             isRotating = true;
+            return;
         }
 
         if (IsKeyPressed(GLFW_KEY_KP_8))
@@ -213,6 +215,7 @@ void Game::Update(GLdouble deltaTime)
             reversed = false;
             middle = false;
             isRotating = true;
+            return;
         }
         if (IsKeyPressed(GLFW_KEY_KP_2))
         {
@@ -222,6 +225,7 @@ void Game::Update(GLdouble deltaTime)
             reversed = false;
             middle = false;
             isRotating = true;
+            return;
         }
 
         if (IsKeyPressed(GLFW_KEY_KP_5))
@@ -233,6 +237,7 @@ void Game::Update(GLdouble deltaTime)
             reversed = false;
             middle = false;
             isRotating = true;
+            return;
         }
         if (IsKeyPressed(GLFW_KEY_KP_0))
         {
@@ -242,6 +247,7 @@ void Game::Update(GLdouble deltaTime)
             reversed = false;
             middle = false;
             isRotating = true;
+            return;
         }
         return;
     }
@@ -261,6 +267,7 @@ void Game::Update(GLdouble deltaTime)
         LogicRotate(rotation, index);
         reversed = false;
         isRotating = true;
+        return;
     }
 
     // Right (R + R')
@@ -279,6 +286,7 @@ void Game::Update(GLdouble deltaTime)
         LogicRotate(rotation, index);
         reversed = false;
         isRotating = true;
+        return;
     }
 
     // Up (U + U')
@@ -297,6 +305,7 @@ void Game::Update(GLdouble deltaTime)
         LogicRotate(rotation, index);
         reversed = false;
         isRotating = true;
+        return;
     }
 
     // Down (D + D')
@@ -314,6 +323,7 @@ void Game::Update(GLdouble deltaTime)
         LogicRotate(rotation, index);
         reversed = false;
         isRotating = true;
+        return;
     }
 
     // Front (F + F')
@@ -332,6 +342,7 @@ void Game::Update(GLdouble deltaTime)
         LogicRotate(rotation, index);
         reversed = false;
         isRotating = true;
+        return;
     }
 
     // Back (B + B')
@@ -349,6 +360,7 @@ void Game::Update(GLdouble deltaTime)
         LogicRotate(rotation, index);
         reversed = false;
         isRotating = true;
+        return;
     }
 }
 
