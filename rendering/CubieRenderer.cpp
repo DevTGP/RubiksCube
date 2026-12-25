@@ -1,5 +1,7 @@
 ﻿#include "CubieRenderer.h"
 
+#include <iostream>
+
 #include "util/ShaderUtil.h"
 
 
@@ -80,12 +82,16 @@ void CubieRenderer::CreateMesh()
     }
 }
 
-void CubieRenderer::UpdateAnimation(float value)
+void CubieRenderer::UpdateAnimation(float value, bool isReverse)
 {
     m_orientation = m_orientationStart + value * (m_orientationEnd - m_orientationStart);
     m_orientation = glm::normalize(m_orientation);
-    m_translation = m_translationStart + value * (m_translationEnd - m_translationStart);
-    m_translation = glm::normalize(m_translation - rotationPoint) * translationVectorLength + rotationPoint;
+    // m_translation = m_translationStart + value * (m_translationEnd - m_translationStart);
+    // m_translation = glm::normalize(m_translation - rotationPoint) * translationVectorLength + rotationPoint;
+    m_translation = (m_translationStart - rotationPoint) * (glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.0f},
+                                                                        glm::radians(isReverse ? -90.0f : 90.0f) *
+                                                                        value,
+                                                                        rotationPoint)) + rotationPoint;
 }
 
 

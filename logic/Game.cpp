@@ -126,7 +126,8 @@ void Game::Update(GLdouble deltaTime)
                 for (int z : {0, 1, 2})
                 {
                     if (m_compoundCube[x][y][z]->isRotating)
-                        m_compoundCube[x][y][z]->UpdateAnimation(static_cast<float>(rotationTime / rotationDuration));
+                        m_compoundCube[x][y][z]->UpdateAnimation(static_cast<float>(rotationTime / rotationDuration),
+                                                                 wasReversed);
                 }
             }
         }
@@ -140,9 +141,10 @@ void Game::Update(GLdouble deltaTime)
                     {
                         if (m_compoundCube[x][y][z]->isRotating)
                         {
-                            m_compoundCube[x][y][z]->UpdateAnimation(1.0f);
                             m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientationEnd;
+                            m_compoundCube[x][y][z]->m_orientation = m_compoundCube[x][y][z]->m_orientationEnd;
                             m_compoundCube[x][y][z]->m_translationStart = m_compoundCube[x][y][z]->m_translationEnd;
+                            m_compoundCube[x][y][z]->m_translation = m_compoundCube[x][y][z]->m_translationEnd;
                             m_compoundCube[x][y][z]->isRotating = false;
                         }
                     }
@@ -150,6 +152,7 @@ void Game::Update(GLdouble deltaTime)
             }
             rotationTime = 0.0f;
             isRotating = false;
+            wasReversed = false;
         }
         return;
     }
@@ -422,7 +425,6 @@ void Game::LogicRotate(glm::vec3& rotation, int index)
 
     Rotate(rotations.first, rotation, index);
     Rotate(rotations.second, rotation, index);
-    wasReversed = false;
 }
 
 
@@ -454,7 +456,7 @@ void Game::Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::
             tempCubie->m_translationEnd = newPosition;
             tempCubie->rotationPoint = -glm::vec3{rotation.x, rotation.y, rotation.z};
             if (wasReversed) tempCubie->rotationPoint *= -1.0f;
-            if (index == 1) tempCubie->rotationPoint = glm::vec3{0.0f};
+            // if (index == 1) tempCubie->rotationPoint = glm::vec3{0.0f};
             tempCubie->CalculateRotationPoint();
 
             tempCubie->m_orientationStart = tempCubie->m_orientation;
@@ -474,7 +476,7 @@ void Game::Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::
             newPosition = lastPosition;
             m_compoundCube[x][y][z]->rotationPoint = -glm::vec3{rotation.x, rotation.y, rotation.z};
             if (wasReversed) m_compoundCube[x][y][z]->rotationPoint *= -1.0f;
-            if (index == 1) m_compoundCube[x][y][z]->rotationPoint = glm::vec3{0.0f};
+            // if (index == 1) m_compoundCube[x][y][z]->rotationPoint = glm::vec3{0.0f};
             m_compoundCube[x][y][z]->CalculateRotationPoint();
 
             m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientation;

@@ -16,7 +16,7 @@ public:
     void SetPosition(int x, int y, int z, float multiplier);
     void CreateMesh();
 
-    void UpdateAnimation(float value);
+    void UpdateAnimation(float value, bool isReverse);
 
     glm::vec3 m_translation{0.0f};
     glm::vec3 m_translationStart{0.0f};
