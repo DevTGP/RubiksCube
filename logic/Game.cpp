@@ -439,10 +439,10 @@ Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotat
         const int prevX = i == 0 ? 0 : std::get<0>(rot[i - 1]);
         const int prevY = i == 0 ? 0 : std::get<1>(rot[i - 1]);
         const int prevZ = i == 0 ? 0 : std::get<2>(rot[i - 1]);
-        m_compoundCube[x][y][z]->isRotating = true;
         if (i == 0)
         {
             newPosition = m_compoundCube[x][y][z]->m_translation;
+            m_compoundCube[x][y][z]->isRotating = true;
 
             tempCubie = m_compoundCube[x][y][z];
             m_compoundCube[x][y][z] = nullptr;
@@ -463,6 +463,8 @@ Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotat
         }
         else
         {
+            m_compoundCube[x][y][z]->isRotating = true;
+
             lastPosition = m_compoundCube[x][y][z]->m_translation;
             m_compoundCube[x][y][z]->m_translationStart = lastPosition;
             m_compoundCube[x][y][z]->m_translationEnd = newPosition;

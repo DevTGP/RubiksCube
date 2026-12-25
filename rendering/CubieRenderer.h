@@ -37,6 +37,7 @@ private:
     void AddSideColor(int sideType, int direction);
 
     float m_offset = 0.5f;
+    float m_multiplier = 1.0f;
 
     std::vector<glm::vec3> m_verticesPosition{};
     std::vector<glm::vec3> m_verticesColor{};
