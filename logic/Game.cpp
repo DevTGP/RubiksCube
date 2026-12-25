@@ -199,9 +199,8 @@ void Game::Update(GLdouble deltaTime)
     // Left (L + L')
     if (IsKeyPressed(GLFW_KEY_KP_4))
     {
-        glm::vec3 front = GetRotationAxis(0);
+        glm::vec3 rotation = GetRotationAxis(0);
 
-        glm::vec3 rotation = front;
         int index = 0;
         if (reversed) rotation *= -1.0f;
         if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
@@ -212,45 +211,64 @@ void Game::Update(GLdouble deltaTime)
     // Right (R + R')
     if (IsKeyPressed(GLFW_KEY_KP_6))
     {
-        glm::vec3 rotation(-1.0f, 0.0f, 0.0f);
+        glm::vec3 rotation = GetRotationAxis(0);
+
+        int index = 0;
         if (reversed) rotation *= -1.0f;
-        LogicRotate(rotation, 2);
+        rotation *= -1.0f;
+        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f)
+            index = 2;
+        LogicRotate(rotation, index);
         reversed = false;
     }
 
     // Up (U + U')
     if (IsKeyPressed(GLFW_KEY_KP_8))
     {
-        glm::vec3 rotation(0.0f, 1.0f, 0.0f);
+        glm::vec3 rotation = GetRotationAxis(1);
+
+        int index = 2;
         if (reversed) rotation *= -1.0f;
-        LogicRotate(rotation, 2);
+        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 0;
+        LogicRotate(rotation, index);
         reversed = false;
     }
 
     // Down (D + D')
     if (IsKeyPressed(GLFW_KEY_KP_2))
     {
-        glm::vec3 rotation(0.0f, -1.0f, 0.0f);
+        glm::vec3 rotation = GetRotationAxis(1);
+
+        int index = 2;
         if (reversed) rotation *= -1.0f;
-        LogicRotate(rotation, 0);
+        rotation *= -1.0f;
+        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 0;
+        LogicRotate(rotation, index);
         reversed = false;
     }
 
     // Front (F + F')
     if (IsKeyPressed(GLFW_KEY_KP_5))
     {
-        glm::vec3 rotation(0.0f, 0.0f, -1.0f);
+        glm::vec3 rotation = GetRotationAxis(2);
+
+        int index = 0;
         if (reversed) rotation *= -1.0f;
-        LogicRotate(rotation, 2);
+        rotation *= -1.0f;
+        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
+        LogicRotate(rotation, index);
         reversed = false;
     }
 
     // Back (B + B')
     if (IsKeyPressed(GLFW_KEY_KP_0))
     {
-        glm::vec3 rotation(0.0f, 0.0f, 1.0f);
+        glm::vec3 rotation = GetRotationAxis(2);
+
+        int index = 0;
         if (reversed) rotation *= -1.0f;
-        LogicRotate(rotation, 0);
+        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
+        LogicRotate(rotation, index);
         reversed = false;
     }
 }
@@ -331,7 +349,8 @@ void Game::LogicRotate(glm::vec3& rotation, int index)
 }
 
 
-void Game::Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation)
+void Game::
+Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation)
 {
     std::shared_ptr<CubieRenderer> tempCubie = nullptr;
     glm::vec3 lastPosition{};
