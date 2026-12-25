@@ -200,7 +200,6 @@ void Game::Update(GLdouble deltaTime)
     if (IsKeyPressed(GLFW_KEY_KP_4))
     {
         glm::vec3 front = GetRotationAxis(0);
-        std::cout << front.x << ", " << front.y << ", " << front.z << std::endl;
 
         glm::vec3 rotation = front;
         int index = 0;
@@ -208,62 +207,6 @@ void Game::Update(GLdouble deltaTime)
         if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
         LogicRotate(rotation, index);
         reversed = false;
-
-        // glm::vec3 rotation(1.0f, 0.0f, 0.0f);
-        // rotation = m_cubeRotation * glm::vec4(rotation, 0.0f);
-        // std::cout << rotation.x << ", " << rotation.y << ", " << rotation.z << std::endl;
-        // int index = 0;
-        //
-        // float highest = 0.0f;
-        // int ind = -1;
-        // if (abs(rotation.x) > highest)
-        // {
-        //     highest = abs(rotation.x);
-        //     ind = 0;
-        // }
-        // if (abs(rotation.y) > highest)
-        // {
-        //     highest = abs(rotation.y);
-        //     ind = 1;
-        // }
-        // if (abs(rotation.z) > highest)
-        // {
-        //     highest = abs(rotation.z);
-        //     ind = 2;
-        // }
-        // glm::vec3 r{0.0f};
-        // if (ind == 0)
-        // {
-        //     r.x = 1.0f;
-        //     if (rotation.x < 0.0f)
-        //     {
-        //         r.x = -1.0f;
-        //         index = 2;
-        //     }
-        // }
-        // if (ind == 1)
-        // {
-        //     r.y = 1.0f;
-        //     if (rotation.y > 0.0f)
-        //     {
-        //         r.y = -1.0f;
-        //         index = 2;
-        //     }
-        // }
-        // if (ind == 2)
-        // {
-        //     r.z = 1.0f;
-        //     if (rotation.z > 0.0f)
-        //     {
-        //         r.z = -1.0f;
-        //         index = 2;
-        //     }
-        // }
-        //
-        //
-        // if (reversed) r *= -1.0f;
-        // LogicRotate(r, index);
-        // reversed = false;
     }
 
     // Right (R + R')
