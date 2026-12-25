@@ -446,6 +446,25 @@ void Game::Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::
     glm::vec3 lastPosition{};
     glm::vec3 newPosition{};
 
+    // std::cout << rotation.x << ", " << rotation.y << ", " << rotation.z << std::endl;
+    // std::cout << index << std::endl;
+
+    int x = 1;
+    int y = 1;
+    int z = 1;
+    if (rotation.x != 0.0f)x = index;
+    if (rotation.y != 0.0f)y = index;
+    if (rotation.z != 0.0f)z = index;
+
+    m_compoundCube[x][y][z]->isRotating = true;
+    m_compoundCube[x][y][z]->rotationPoint = rotation;
+    m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientation;
+    m_compoundCube[x][y][z]->m_orientationEnd =
+        glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(90.0f),
+                    rotation) * m_compoundCube[x][y][z]->m_orientation;
+    // if (wasReversed) m_compoundCube[x][y][z]->rotationPoint *= -1.0f;
+    // m_compoundCube[x][y][z]->rotationPoint *= -1.0f;
+
     for (int i = 0; i < 5; i++)
     {
         const int x = i == 4 ? 0 : std::get<0>(rot[i]);
