@@ -35,7 +35,7 @@ void Game::Initialize([[maybe_unused]] GLFWwindow* window)
 }
 
 
-glm::vec3 Game::GetRotationAxis()
+glm::vec3 Game::GetRotationAxis(int index)
 {
     glm::vec3 front{0.0f, 0.0f, 1.0f};
     glm::vec3 right{1.0f, 0.0f, 0.0f};
@@ -45,61 +45,75 @@ glm::vec3 Game::GetRotationAxis()
     glm::vec3 RIGHT = m_cubeRotation * glm::vec4(right, 0.0f);
     glm::vec3 UP = m_cubeRotation * glm::vec4(up, 0.0f);
 
-    // std::cout << "Raw Vectors" << std::endl;
-    // std::cout << right.x << ", " << right.y << ", " << right.z << std::endl;
-    // std::cout << front.x << ", " << front.y << ", " << front.z << std::endl;
-    // std::cout << up.x << ", " << up.y << ", " << up.z << std::endl;
-    //
-    // FRONT = glm::cross(FRONT, front);
-    // RIGHT = glm::cross(RIGHT, front);
-    // UP = glm::cross(UP, front);
-    //
-    // std::cout << "Cross Product" << std::endl;
-    // std::cout << right.x << ", " << right.y << ", " << right.z << std::endl;
-    // std::cout << front.x << ", " << front.y << ", " << front.z << std::endl;
-    // std::cout << up.x << ", " << up.y << ", " << up.z << std::endl;
+    if (index == 0)
+    {
+        if (abs(RIGHT.x) > abs(FRONT.x) && abs(RIGHT.x) > abs(UP.x))
+            return RIGHT.x > 0 ? right : -right;
+        if (abs(FRONT.x) > abs(RIGHT.x) && abs(FRONT.x) > abs(UP.x))
+            return FRONT.x > 0 ? front : -front;
+        if (abs(UP.x) > abs(FRONT.x) && abs(UP.x) > abs(RIGHT.x))
+            return UP.x > 0 ? up : -up;
+    }
 
-    if (abs(RIGHT.x) > abs(FRONT.x) && abs(RIGHT.x) > abs(UP.x))
-        return RIGHT.x > 0 ? right : -right;
-    if (abs(FRONT.x) > abs(RIGHT.x) && abs(FRONT.x) > abs(UP.x))
-        return FRONT.x > 0 ? front : -front;
-    if (abs(UP.x) > abs(FRONT.x) && abs(UP.x) > abs(RIGHT.x))
-        return UP.x > 0 ? up : -up;
+    if (index == 1)
+    {
+        if (abs(RIGHT.y) > abs(FRONT.y) && abs(RIGHT.y) > abs(UP.y))
+            return RIGHT.y > 0 ? right : -right;
+        if (abs(FRONT.y) > abs(RIGHT.y) && abs(FRONT.y) > abs(UP.y))
+            return FRONT.y > 0 ? front : -front;
+        if (abs(UP.y) > abs(FRONT.y) && abs(UP.y) > abs(RIGHT.y))
+            return UP.y > 0 ? up : -up;
+    }
 
-    return right;
+    if (index == 2)
+    {
+        if (abs(RIGHT.z) > abs(FRONT.z) && abs(RIGHT.z) > abs(UP.z))
+            return RIGHT.z > 0 ? right : -right;
+        if (abs(FRONT.z) > abs(RIGHT.z) && abs(FRONT.z) > abs(UP.z))
+            return FRONT.z > 0 ? front : -front;
+        if (abs(UP.z) > abs(FRONT.z) && abs(UP.z) > abs(RIGHT.z))
+            return UP.z > 0 ? up : -up;
+    }
+    return glm::vec3{0.0f};
 }
 
 void Game::Update(GLdouble deltaTime)
 {
     if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS)
     {
-        m_cubeRotation = glm::rotate(m_cubeRotation, glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
-                                     glm::vec3(0.0f, 1.0f, 0.0f));
+        m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
+                                                    glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
+                                                    glm::vec3(0.0f, 1.0f, 0.0f))) * m_cubeRotation;
     }
     if (glfwGetKey(m_window, GLFW_KEY_D) == GLFW_PRESS)
     {
-        m_cubeRotation = glm::rotate(m_cubeRotation, -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
-                                     glm::vec3(0.0f, 1.0f, 0.0f));
+        m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
+                                                    -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
+                                                    glm::vec3(0.0f, 1.0f, 0.0f))) * m_cubeRotation;
     }
     if (glfwGetKey(m_window, GLFW_KEY_W) == GLFW_PRESS)
     {
-        m_cubeRotation = glm::rotate(m_cubeRotation, glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
-                                     glm::vec3(1.0f, 0.0f, 0.0f));
+        m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
+                                                    glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
+                                                    glm::vec3(1.0f, 0.0f, 0.0f))) * m_cubeRotation;
     }
     if (glfwGetKey(m_window, GLFW_KEY_S) == GLFW_PRESS)
     {
-        m_cubeRotation = glm::rotate(m_cubeRotation, -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
-                                     glm::vec3(1.0f, 0.0f, 0.0f));
+        m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
+                                                    -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
+                                                    glm::vec3(1.0f, 0.0f, 0.0f))) * m_cubeRotation;
     }
     if (glfwGetKey(m_window, GLFW_KEY_Q) == GLFW_PRESS)
     {
-        m_cubeRotation = glm::rotate(m_cubeRotation, glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
-                                     glm::vec3(0.0f, 0.0f, 1.0f));
+        m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
+                                                    glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
+                                                    glm::vec3(0.0f, 0.0f, 1.0f))) * m_cubeRotation;
     }
     if (glfwGetKey(m_window, GLFW_KEY_E) == GLFW_PRESS)
     {
-        m_cubeRotation = glm::rotate(m_cubeRotation, -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
-                                     glm::vec3(0.0f, 0.0f, 1.0f));
+        m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
+                                                    -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
+                                                    glm::vec3(0.0f, 0.0f, 1.0f))) * m_cubeRotation;
     }
 
 
@@ -185,7 +199,7 @@ void Game::Update(GLdouble deltaTime)
     // Left (L + L')
     if (IsKeyPressed(GLFW_KEY_KP_4))
     {
-        glm::vec3 front = GetRotationAxis();
+        glm::vec3 front = GetRotationAxis(0);
         std::cout << front.x << ", " << front.y << ", " << front.z << std::endl;
 
         glm::vec3 rotation = front;
