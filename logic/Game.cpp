@@ -205,8 +205,12 @@ void Game::Update(GLdouble deltaTime)
         glm::vec3 rotation = GetRotationAxis(0);
 
         int index = 0;
-        if (reversed) rotation *= -1.0f;
         if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
+        if (reversed)
+        {
+            rotation *= -1.0f;
+            index = index == 0 ? 0 : 2;
+        }
         LogicRotate(rotation, index);
         reversed = false;
     }
@@ -217,10 +221,13 @@ void Game::Update(GLdouble deltaTime)
         glm::vec3 rotation = GetRotationAxis(0);
 
         int index = 0;
-        if (reversed) rotation *= -1.0f;
         rotation *= -1.0f;
-        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f)
-            index = 2;
+        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
+        if (reversed)
+        {
+            rotation *= -1.0f;
+            index = index == 0 ? 0 : 2;
+        }
         LogicRotate(rotation, index);
         reversed = false;
     }
@@ -231,8 +238,12 @@ void Game::Update(GLdouble deltaTime)
         glm::vec3 rotation = GetRotationAxis(1);
 
         int index = 2;
-        if (reversed) rotation *= -1.0f;
         if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 0;
+        if (reversed)
+        {
+            rotation *= -1.0f;
+            index = index == 0 ? 0 : 2;
+        }
         LogicRotate(rotation, index);
         reversed = false;
     }
@@ -243,9 +254,13 @@ void Game::Update(GLdouble deltaTime)
         glm::vec3 rotation = GetRotationAxis(1);
 
         int index = 2;
-        if (reversed) rotation *= -1.0f;
         rotation *= -1.0f;
         if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 0;
+        if (reversed)
+        {
+            rotation *= -1.0f;
+            index = index == 0 ? 0 : 2;
+        }
         LogicRotate(rotation, index);
         reversed = false;
     }
@@ -256,9 +271,13 @@ void Game::Update(GLdouble deltaTime)
         glm::vec3 rotation = GetRotationAxis(2);
 
         int index = 0;
-        if (reversed) rotation *= -1.0f;
         rotation *= -1.0f;
         if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
+        if (reversed)
+        {
+            rotation *= -1.0f;
+            index = index == 0 ? 0 : 2;
+        }
         LogicRotate(rotation, index);
         reversed = false;
     }
@@ -269,8 +288,12 @@ void Game::Update(GLdouble deltaTime)
         glm::vec3 rotation = GetRotationAxis(2);
 
         int index = 0;
-        if (reversed) rotation *= -1.0f;
         if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
+        if (reversed)
+        {
+            rotation *= -1.0f;
+            index = index == 0 ? 0 : 2;
+        }
         LogicRotate(rotation, index);
         reversed = false;
     }
