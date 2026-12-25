@@ -119,8 +119,29 @@ void Game::Update(GLdouble deltaTime)
     if (isRotating)
     {
         rotationTime += deltaTime;
+        for (int x : {0, 1, 2})
+        {
+            for (int y : {0, 1, 2})
+            {
+                for (int z : {0, 1, 2})
+                {
+                    m_compoundCube[x][y][z]->UpdateAnimation(static_cast<float>(rotationTime / rotationDuration));
+                }
+            }
+        }
         if (rotationTime >= rotationDuration)
         {
+            for (int x : {0, 1, 2})
+            {
+                for (int y : {0, 1, 2})
+                {
+                    for (int z : {0, 1, 2})
+                    {
+                        m_compoundCube[x][y][z]->UpdateAnimation(1.0f);
+                        m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientationEnd;
+                    }
+                }
+            }
             rotationTime = 0.0f;
             isRotating = false;
         }
@@ -423,7 +444,8 @@ Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotat
         else if (i == 4)
         {
             tempCubie->m_translation = newPosition;
-            tempCubie->m_orientation = glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(90.0f), rotation) *
+            tempCubie->m_orientationStart = tempCubie->m_orientation;
+            tempCubie->m_orientationEnd = glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(90.0f), rotation) *
                 tempCubie->m_orientation;
 
             m_compoundCube[prevX][prevY][prevZ] = tempCubie;
@@ -435,7 +457,8 @@ Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotat
             m_compoundCube[x][y][z]->m_translation = newPosition;
             newPosition = lastPosition;
 
-            m_compoundCube[x][y][z]->m_orientation = glm::rotate(
+            m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientation;
+            m_compoundCube[x][y][z]->m_orientationEnd = glm::rotate(
                 glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(90.0f),
                 rotation) * m_compoundCube[x][y][z]->m_orientation;
 

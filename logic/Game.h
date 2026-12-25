@@ -33,7 +33,7 @@ protected:
     bool isRotating = false;
     double rotationTime = 0.0;
 
-    const double rotationDuration = 0.3;
+    const double rotationDuration = 1.0;
 
     float rotationSpeed = 75.0f;
     GLFWwindow* m_window = nullptr;

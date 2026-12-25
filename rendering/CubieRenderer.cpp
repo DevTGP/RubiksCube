@@ -77,6 +77,11 @@ void CubieRenderer::CreateMesh()
     }
 }
 
+void CubieRenderer::UpdateAnimation(float value)
+{
+    m_orientation = m_orientationStart + value * (m_orientationEnd - m_orientationStart);
+}
+
 
 void CubieRenderer::AddSidePosition(int sideType, int direction)
 {

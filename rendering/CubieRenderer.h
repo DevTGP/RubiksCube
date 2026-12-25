@@ -16,8 +16,14 @@ public:
     void SetPosition(int x, int y, int z, float multiplier);
     void CreateMesh();
 
+    void UpdateAnimation(float value);
+
     glm::vec3 m_translation{0.0f};
-    glm::quat m_orientation{1.0f,0.0f,0.0f,0.0f};
+    glm::vec3 m_translationStart{0.0f};
+    glm::vec3 m_translationEnd{0.0f};
+    glm::quat m_orientation{1.0f, 0.0f, 0.0f, 0.0f};
+    glm::quat m_orientationStart{1.0f, 0.0f, 0.0f, 0.0f};
+    glm::quat m_orientationEnd{1.0f, 0.0f, 0.0f, 0.0f};
 
 private:
     void AddSidePosition(int sideType, int direction);
