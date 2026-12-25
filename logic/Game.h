@@ -30,6 +30,11 @@ protected:
     bool reversed = false;
     bool middle = false;
 
+    bool isRotating = false;
+    double rotationTime = 0.0;
+
+    const double rotationDuration = 0.3;
+
     float rotationSpeed = 75.0f;
     GLFWwindow* m_window = nullptr;
 
