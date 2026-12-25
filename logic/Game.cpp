@@ -154,7 +154,7 @@ void Game::Update(GLdouble deltaTime)
         return;
     }
 
-    // Activate Reverse
+    // Reset Camera
     if (IsKeyPressed(GLFW_KEY_R) == GLFW_PRESS)
     {
         m_cubeRotation = glm::mat4{1.0f};
@@ -167,6 +167,7 @@ void Game::Update(GLdouble deltaTime)
         IsKeyPressed(GLFW_KEY_APOSTROPHE) == GLFW_PRESS ||
         IsKeyPressed(GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
     {
+        wasReversed = true;
         reversed = true;
     }
 
@@ -419,13 +420,13 @@ void Game::LogicRotate(glm::vec3& rotation, int index)
 {
     auto rotations = GetRotationMap(rotation, index);
 
-    Rotate(rotations.first, rotation);
-    Rotate(rotations.second, rotation);
+    Rotate(rotations.first, rotation, index);
+    Rotate(rotations.second, rotation, index);
+    wasReversed = false;
 }
 
 
-void Game::
-Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation)
+void Game::Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation, int index)
 {
     std::shared_ptr<CubieRenderer> tempCubie = nullptr;
     glm::vec3 lastPosition{};
@@ -452,6 +453,8 @@ Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotat
             tempCubie->m_translationStart = tempCubie->m_translation;
             tempCubie->m_translationEnd = newPosition;
             tempCubie->rotationPoint = -glm::vec3{rotation.x, rotation.y, rotation.z};
+            if (wasReversed) tempCubie->rotationPoint *= -1.0f;
+            if (index == 1) tempCubie->rotationPoint = glm::vec3{0.0f};
             tempCubie->CalculateRotationPoint();
 
             tempCubie->m_orientationStart = tempCubie->m_orientation;
@@ -470,6 +473,8 @@ Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotat
             m_compoundCube[x][y][z]->m_translationEnd = newPosition;
             newPosition = lastPosition;
             m_compoundCube[x][y][z]->rotationPoint = -glm::vec3{rotation.x, rotation.y, rotation.z};
+            if (wasReversed) m_compoundCube[x][y][z]->rotationPoint *= -1.0f;
+            if (index == 1) m_compoundCube[x][y][z]->rotationPoint = glm::vec3{0.0f};
             m_compoundCube[x][y][z]->CalculateRotationPoint();
 
             m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientation;

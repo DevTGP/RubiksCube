@@ -23,11 +23,12 @@ protected:
     std::pair<std::vector<std::tuple<int, int, int>>, std::vector<std::tuple<int, int, int>>> GetRotationMap(
         glm::vec3 rotation, int index);
     void LogicRotate(glm::vec3& rotation, int index);
-    void Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation);
+    void Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation, int index);
 
     std::map<int, bool> m_keyStates{};
     GLuint m_matricesUbo = 0;
     bool reversed = false;
+    bool wasReversed = false;
     bool middle = false;
 
     bool isRotating = false;
