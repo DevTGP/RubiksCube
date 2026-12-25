@@ -276,8 +276,9 @@ void Game::Update(GLdouble deltaTime)
     {
         glm::vec3 rotation = GetRotationAxis(1);
 
-        int index = 2;
-        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 0;
+        int index = 0;
+        rotation *= -1.0f;
+        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
         if (reversed)
         {
             rotation *= -1.0f;
@@ -293,9 +294,8 @@ void Game::Update(GLdouble deltaTime)
     {
         glm::vec3 rotation = GetRotationAxis(1);
 
-        int index = 2;
-        rotation *= -1.0f;
-        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 0;
+        int index = 0;
+        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
         if (reversed)
         {
             rotation *= -1.0f;
