@@ -35,6 +35,40 @@ void Game::Initialize([[maybe_unused]] GLFWwindow* window)
 }
 
 
+glm::vec3 Game::GetRotationAxis()
+{
+    glm::vec3 front{0.0f, 0.0f, 1.0f};
+    glm::vec3 right{1.0f, 0.0f, 0.0f};
+    glm::vec3 up{0.0f, 1.0f, 0.0f};
+
+    glm::vec3 FRONT = m_cubeRotation * glm::vec4(front, 0.0f);
+    glm::vec3 RIGHT = m_cubeRotation * glm::vec4(right, 0.0f);
+    glm::vec3 UP = m_cubeRotation * glm::vec4(up, 0.0f);
+
+    // std::cout << "Raw Vectors" << std::endl;
+    // std::cout << right.x << ", " << right.y << ", " << right.z << std::endl;
+    // std::cout << front.x << ", " << front.y << ", " << front.z << std::endl;
+    // std::cout << up.x << ", " << up.y << ", " << up.z << std::endl;
+    //
+    // FRONT = glm::cross(FRONT, front);
+    // RIGHT = glm::cross(RIGHT, front);
+    // UP = glm::cross(UP, front);
+    //
+    // std::cout << "Cross Product" << std::endl;
+    // std::cout << right.x << ", " << right.y << ", " << right.z << std::endl;
+    // std::cout << front.x << ", " << front.y << ", " << front.z << std::endl;
+    // std::cout << up.x << ", " << up.y << ", " << up.z << std::endl;
+
+    if (abs(RIGHT.x) > abs(FRONT.x) && abs(RIGHT.x) > abs(UP.x))
+        return RIGHT.x > 0 ? right : -right;
+    if (abs(FRONT.x) > abs(RIGHT.x) && abs(FRONT.x) > abs(UP.x))
+        return FRONT.x > 0 ? front : -front;
+    if (abs(UP.x) > abs(FRONT.x) && abs(UP.x) > abs(RIGHT.x))
+        return UP.x > 0 ? up : -up;
+
+    return right;
+}
+
 void Game::Update(GLdouble deltaTime)
 {
     if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS)
@@ -66,6 +100,13 @@ void Game::Update(GLdouble deltaTime)
     {
         m_cubeRotation = glm::rotate(m_cubeRotation, -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
                                      glm::vec3(0.0f, 0.0f, 1.0f));
+    }
+
+
+    // Activate Reverse
+    if (IsKeyPressed(GLFW_KEY_R) == GLFW_PRESS)
+    {
+        m_cubeRotation = glm::mat4{1.0f};
     }
 
 
@@ -144,10 +185,71 @@ void Game::Update(GLdouble deltaTime)
     // Left (L + L')
     if (IsKeyPressed(GLFW_KEY_KP_4))
     {
-        glm::vec3 rotation(1.0f, 0.0f, 0.0f);
+        glm::vec3 front = GetRotationAxis();
+        std::cout << front.x << ", " << front.y << ", " << front.z << std::endl;
+
+        glm::vec3 rotation = front;
+        int index = 0;
         if (reversed) rotation *= -1.0f;
-        LogicRotate(rotation, 0);
+        if (rotation.x < 0.0f || rotation.y < 0.0f || rotation.z < 0.0f) index = 2;
+        LogicRotate(rotation, index);
         reversed = false;
+
+        // glm::vec3 rotation(1.0f, 0.0f, 0.0f);
+        // rotation = m_cubeRotation * glm::vec4(rotation, 0.0f);
+        // std::cout << rotation.x << ", " << rotation.y << ", " << rotation.z << std::endl;
+        // int index = 0;
+        //
+        // float highest = 0.0f;
+        // int ind = -1;
+        // if (abs(rotation.x) > highest)
+        // {
+        //     highest = abs(rotation.x);
+        //     ind = 0;
+        // }
+        // if (abs(rotation.y) > highest)
+        // {
+        //     highest = abs(rotation.y);
+        //     ind = 1;
+        // }
+        // if (abs(rotation.z) > highest)
+        // {
+        //     highest = abs(rotation.z);
+        //     ind = 2;
+        // }
+        // glm::vec3 r{0.0f};
+        // if (ind == 0)
+        // {
+        //     r.x = 1.0f;
+        //     if (rotation.x < 0.0f)
+        //     {
+        //         r.x = -1.0f;
+        //         index = 2;
+        //     }
+        // }
+        // if (ind == 1)
+        // {
+        //     r.y = 1.0f;
+        //     if (rotation.y > 0.0f)
+        //     {
+        //         r.y = -1.0f;
+        //         index = 2;
+        //     }
+        // }
+        // if (ind == 2)
+        // {
+        //     r.z = 1.0f;
+        //     if (rotation.z > 0.0f)
+        //     {
+        //         r.z = -1.0f;
+        //         index = 2;
+        //     }
+        // }
+        //
+        //
+        // if (reversed) r *= -1.0f;
+        // LogicRotate(r, index);
+        // reversed = false;
     }
 
     // Right (R + R')

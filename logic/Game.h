@@ -19,6 +19,7 @@ protected:
 
     void UpdateGlobalMatrix(float aspectRatio);
     bool IsKeyPressed(int key);
+    glm::vec3 GetRotationAxis();
     std::pair<std::vector<std::tuple<int, int, int>>, std::vector<std::tuple<int, int, int>>> GetRotationMap(
         glm::vec3 rotation, int index);
     void LogicRotate(glm::vec3& rotation, int index);
