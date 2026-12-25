@@ -125,7 +125,8 @@ void Game::Update(GLdouble deltaTime)
             {
                 for (int z : {0, 1, 2})
                 {
-                    m_compoundCube[x][y][z]->UpdateAnimation(static_cast<float>(rotationTime / rotationDuration));
+                    if (m_compoundCube[x][y][z]->isRotating)
+                        m_compoundCube[x][y][z]->UpdateAnimation(static_cast<float>(rotationTime / rotationDuration));
                 }
             }
         }
@@ -137,9 +138,13 @@ void Game::Update(GLdouble deltaTime)
                 {
                     for (int z : {0, 1, 2})
                     {
-                        m_compoundCube[x][y][z]->UpdateAnimation(1.0f);
-                        m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientationEnd;
-                        m_compoundCube[x][y][z]->m_translationStart = m_compoundCube[x][y][z]->m_translationEnd;
+                        if (m_compoundCube[x][y][z]->isRotating)
+                        {
+                            m_compoundCube[x][y][z]->UpdateAnimation(1.0f);
+                            m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientationEnd;
+                            m_compoundCube[x][y][z]->m_translationStart = m_compoundCube[x][y][z]->m_translationEnd;
+                            m_compoundCube[x][y][z]->isRotating = false;
+                        }
                     }
                 }
             }
@@ -434,7 +439,7 @@ Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotat
         const int prevX = i == 0 ? 0 : std::get<0>(rot[i - 1]);
         const int prevY = i == 0 ? 0 : std::get<1>(rot[i - 1]);
         const int prevZ = i == 0 ? 0 : std::get<2>(rot[i - 1]);
-
+        m_compoundCube[x][y][z]->isRotating = true;
         if (i == 0)
         {
             newPosition = m_compoundCube[x][y][z]->m_translation;
@@ -446,6 +451,9 @@ Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotat
         {
             tempCubie->m_translationStart = tempCubie->m_translation;
             tempCubie->m_translationEnd = newPosition;
+            tempCubie->rotationPoint = -glm::vec3{rotation.x, rotation.y, rotation.z};
+            tempCubie->CalculateRotationPoint();
+
             tempCubie->m_orientationStart = tempCubie->m_orientation;
             tempCubie->m_orientationEnd = glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(90.0f), rotation) *
                 tempCubie->m_orientation;
@@ -459,6 +467,8 @@ Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotat
             m_compoundCube[x][y][z]->m_translationStart = lastPosition;
             m_compoundCube[x][y][z]->m_translationEnd = newPosition;
             newPosition = lastPosition;
+            m_compoundCube[x][y][z]->rotationPoint = -glm::vec3{rotation.x, rotation.y, rotation.z};
+            m_compoundCube[x][y][z]->CalculateRotationPoint();
 
             m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientation;
             m_compoundCube[x][y][z]->m_orientationEnd = glm::rotate(

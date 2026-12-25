@@ -81,10 +81,19 @@ void CubieRenderer::CreateMesh()
 
 void CubieRenderer::UpdateAnimation(float value)
 {
+    glm::vec3 a{0.0f, 0.0f, 1.0f};
     m_orientation = m_orientationStart + value * (m_orientationEnd - m_orientationStart);
+    m_orientation = glm::normalize(m_orientation);
     m_translation = m_translationStart + value * (m_translationEnd - m_translationStart);
+    m_translation = glm::normalize(m_translation - rotationPoint) * translationVectorLength + rotationPoint;
 }
 
+
+void CubieRenderer::CalculateRotationPoint()
+{
+    glm::vec3 a{0.0f, 0.0f, 1.0f};
+    translationVectorLength = length(m_translationStart - rotationPoint);
+}
 
 void CubieRenderer::AddSidePosition(int sideType, int direction)
 {

@@ -25,6 +25,13 @@ public:
     glm::quat m_orientationStart{1.0f, 0.0f, 0.0f, 0.0f};
     glm::quat m_orientationEnd{1.0f, 0.0f, 0.0f, 0.0f};
 
+    float translationVectorLength = 0.0f;
+    glm::vec3 rotationPoint{0.0};
+
+    bool isRotating = false;
+
+    void CalculateRotationPoint();
+
 private:
     void AddSidePosition(int sideType, int direction);
     void AddSideColor(int sideType, int direction);
