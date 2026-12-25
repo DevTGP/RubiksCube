@@ -62,6 +62,8 @@ void CubieRenderer::ClearResources()
 void CubieRenderer::SetPosition(const int x, const int y, const int z, float multiplier)
 {
     m_translation = glm::vec3(x, y, z) * multiplier;
+    m_translationStart = m_translation;
+    m_translationEnd = m_translation;
 }
 
 
@@ -80,6 +82,7 @@ void CubieRenderer::CreateMesh()
 void CubieRenderer::UpdateAnimation(float value)
 {
     m_orientation = m_orientationStart + value * (m_orientationEnd - m_orientationStart);
+    m_translation = m_translationStart + value * (m_translationEnd - m_translationStart);
 }
 
 
