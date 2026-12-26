@@ -175,6 +175,9 @@
         <ClCompile Include="logic\Game.cpp"/>
         <ClCompile Include="rendering\CubieRenderer.cpp"/>
         <ClCompile Include="RubiksCube.cpp"/>
+        <ClCompile Include="sfx\Music.cpp"/>
+        <ClCompile Include="sfx\Sound.cpp"/>
+        <ClCompile Include="sfx\SoundInterface.cpp"/>
         <ClCompile Include="util\Debug.cpp"/>
         <ClCompile Include="util\ShaderUtil.cpp"/>
     </ItemGroup>
@@ -215,6 +218,9 @@
         <ClInclude Include="logic\Application.h"/>
         <ClInclude Include="logic\Game.h"/>
         <ClInclude Include="rendering\CubieRenderer.h"/>
+        <ClInclude Include="sfx\Music.h"/>
+        <ClInclude Include="sfx\Sound.h"/>
+        <ClInclude Include="sfx\SoundInterface.h"/>
         <ClInclude Include="util\Debug.h"/>
         <ClInclude Include="util\ShaderUtil.h"/>
     </ItemGroup>
