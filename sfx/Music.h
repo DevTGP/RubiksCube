@@ -13,6 +13,6 @@ public:
 
 private:
     // Background music.
-    ALuint m_music_sample;
-    ALuint m_music_source;
+    ALuint m_music_sample[1];
+    ALuint m_music_source[1];
 };

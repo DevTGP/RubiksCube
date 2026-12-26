@@ -17,6 +17,8 @@ private:
     static constexpr ALsizei NumSources = 16;
     ALuint m_sources[NumSources];
 
+    // Search free source.
+    ALuint acquire_source() const;
 
     // Sample array.
     static constexpr ALsizei NumSamples = 1;
