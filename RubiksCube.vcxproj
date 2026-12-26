@@ -179,6 +179,33 @@
         <ClCompile Include="util\ShaderUtil.cpp"/>
     </ItemGroup>
     <ItemGroup>
+        <Content Include="assets\sfx\music\sweden.wav"/>
+        <Content Include="assets\sfx\sound\turn_1.wav"/>
+        <Content Include="assets\sfx\sound\turn_10.wav"/>
+        <Content Include="assets\sfx\sound\turn_11.wav"/>
+        <Content Include="assets\sfx\sound\turn_12.wav"/>
+        <Content Include="assets\sfx\sound\turn_13.wav"/>
+        <Content Include="assets\sfx\sound\turn_14.wav"/>
+        <Content Include="assets\sfx\sound\turn_15.wav"/>
+        <Content Include="assets\sfx\sound\turn_16.wav"/>
+        <Content Include="assets\sfx\sound\turn_17.wav"/>
+        <Content Include="assets\sfx\sound\turn_18.wav"/>
+        <Content Include="assets\sfx\sound\turn_19.wav"/>
+        <Content Include="assets\sfx\sound\turn_2.wav"/>
+        <Content Include="assets\sfx\sound\turn_20.wav"/>
+        <Content Include="assets\sfx\sound\turn_21.wav"/>
+        <Content Include="assets\sfx\sound\turn_22.wav"/>
+        <Content Include="assets\sfx\sound\turn_23.wav"/>
+        <Content Include="assets\sfx\sound\turn_24.wav"/>
+        <Content Include="assets\sfx\sound\turn_25.wav"/>
+        <Content Include="assets\sfx\sound\turn_3.wav"/>
+        <Content Include="assets\sfx\sound\turn_4.wav"/>
+        <Content Include="assets\sfx\sound\turn_5.wav"/>
+        <Content Include="assets\sfx\sound\turn_6.wav"/>
+        <Content Include="assets\sfx\sound\turn_7.wav"/>
+        <Content Include="assets\sfx\sound\turn_8.wav"/>
+        <Content Include="assets\sfx\sound\turn_9.wav"/>
+        <Content Include="assets\sfx\sound\_readme_and_license.txt"/>
         <Content Include="assets\shader\fragment\default.glsl"/>
         <Content Include="assets\shader\vertex\default.glsl"/>
         <Content Include="controls\.gitlock"/>
