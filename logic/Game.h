@@ -4,6 +4,7 @@
 
 #include "Application.h"
 #include "rendering/CubieRenderer.h"
+#include "sfx/Music.h"
 
 class Game : public Application
 {
@@ -35,6 +36,8 @@ protected:
     double rotationTime = 0.0;
 
     const double rotationDuration = 0.3;
+
+    Music music{};
 
     float rotationSpeed = 75.0f;
     GLFWwindow* m_window = nullptr;

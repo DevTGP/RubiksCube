@@ -32,6 +32,7 @@ void Game::Initialize([[maybe_unused]] GLFWwindow* window)
             }
         }
     }
+    music.Initialize(m_window);
 }
 
 
@@ -79,6 +80,7 @@ glm::vec3 Game::GetRotationAxis(int index)
 
 void Game::Update(GLdouble deltaTime)
 {
+    music.Update(deltaTime);
     if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS)
     {
         m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
@@ -555,6 +557,7 @@ bool Game::IsKeyPressed(const int key)
 void Game::ClearResources()
 {
     glDeleteBuffers(1, &m_matricesUbo);
+    music.ClearResources();
 }
 
 void Game::UpdateGlobalMatrix(const float aspectRatio)
