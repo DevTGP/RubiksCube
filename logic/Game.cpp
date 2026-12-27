@@ -101,11 +101,6 @@ glm::vec3 Game::GetRotationAxis(int index)
 
 void Game::Update(GLdouble deltaTime)
 {
-    if (IsKeyPressed(GLFW_KEY_SPACE))
-    {
-        sound.OverlapPlayback();
-    }
-
     sound.Update(deltaTime);
     music.Update(deltaTime);
     if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS)
@@ -461,6 +456,7 @@ std::pair<std::vector<std::tuple<int, int, int>>, std::vector<std::tuple<int, in
 
 void Game::LogicRotate(glm::vec3& rotation, int index)
 {
+    sound.OverlapPlayback();
     auto rotations = GetRotationMap(rotation, index);
 
     Rotate(rotations.first, rotation, index);
