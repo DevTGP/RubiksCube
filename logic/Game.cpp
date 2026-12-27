@@ -32,14 +32,6 @@ void Game::Initialize(GLFWwindow* window)
             }
         }
     }
-    music.Initialize(m_window);
-    sound.Initialize(m_window);
-
-
-    m_audioDevice = alcOpenDevice(nullptr);
-    m_audioContext = alcCreateContext(m_audioDevice, nullptr);
-    alcMakeContextCurrent(m_audioContext);
-
     m_audioDevice = alcOpenDevice(nullptr);
     if (m_audioDevice == nullptr)
     {
@@ -54,11 +46,14 @@ void Game::Initialize(GLFWwindow* window)
         return;
     }
 
-
     if (alcMakeContextCurrent(m_audioContext) == ALC_FALSE)
     {
         SoundInterface::GetAlcError(m_audioDevice);
+        return;
     }
+
+    music.Initialize(m_window);
+    sound.Initialize(m_window);
 }
 
 
