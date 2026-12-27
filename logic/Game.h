@@ -46,6 +46,7 @@ protected:
     const double rotationDuration = 0.3;
 
     double lastXPos, lastYPos;
+    bool wasClicked = false;
 
 
     Music music{};

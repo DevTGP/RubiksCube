@@ -184,20 +184,36 @@ void Game::Update(GLdouble deltaTime)
     double xPos, yPos;
     GetMousePosition(xPos, yPos);
 
-    if (glfwGetMouseButton(m_window, GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
+    if (glfwGetMouseButton(m_window, GLFW_MOUSE_BUTTON_2) == GLFW_PRESS)
     {
-        float distance = 0.0f;
-        glm::vec2 a(xPos, yPos);
-        glm::vec2 b(lastXPos, lastYPos);
-        distance = length(a - b);
-        std::cout << distance << std::endl;
+        if (wasClicked)
+        {
+            float distance = 0.0f;
+            glm::vec2 a(xPos, yPos);
+            glm::vec2 b(lastXPos, lastYPos);
+            glm::vec2 direction = b - a;
+            distance = length(direction);
+            std::cout << distance << std::endl;
 
-        lastXPos = xPos;
-        lastYPos = yPos;
+            lastXPos = xPos;
+            lastYPos = yPos;
 
-        m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
-                                                    glm::radians(rotationSpeed) * distance,
-                                                    glm::vec3(0.0f, 0.0f, 1.0f))) * m_cubeRotation;
+            if (distance != 0)
+                m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
+                                                            glm::radians(rotationSpeed) * distance,
+                                                            glm::vec3(direction.y, -direction.x, 0.0f))) *
+                    m_cubeRotation;
+        }
+        else
+        {
+            wasClicked = true;
+            lastXPos = xPos;
+            lastYPos = yPos;
+        }
+    }
+    else
+    {
+        wasClicked = false;
     }
 
     if (isRotating)
