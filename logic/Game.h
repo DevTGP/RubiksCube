@@ -38,7 +38,7 @@ protected:
 
     const double rotationDuration = 0.3;
 
-    Music music{};
+    // Music music{};
     Sound sound{};
 
     float rotationSpeed = 75.0f;

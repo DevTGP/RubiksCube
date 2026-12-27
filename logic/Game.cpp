@@ -32,7 +32,7 @@ void Game::Initialize([[maybe_unused]] GLFWwindow* window)
             }
         }
     }
-    music.Initialize(m_window);
+    // music.Initialize(m_window);
     sound.Initialize(m_window);
 }
 
@@ -87,7 +87,7 @@ void Game::Update(GLdouble deltaTime)
     }
     
     sound.Update(deltaTime);
-    music.Update(deltaTime);
+    // music.Update(deltaTime);
     if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS)
     {
         m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
@@ -564,7 +564,7 @@ bool Game::IsKeyPressed(const int key)
 void Game::ClearResources()
 {
     glDeleteBuffers(1, &m_matricesUbo);
-    music.ClearResources();
+    // music.ClearResources();
     sound.ClearResources();
 }
 

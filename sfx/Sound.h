@@ -29,7 +29,7 @@ private:
     std::random_device rd; // entropy source
     std::mt19937 gen; // Mersenne Twister engine
 
-    std::uniform_real_distribution<float> m_volume_generator;
-    std::uniform_real_distribution<float> m_pitch_generator;
-    std::uniform_real_distribution<float> m_sample_generator;
+    std::uniform_real_distribution<float> m_volume_generator{1.2f, 1.5f};
+    std::uniform_real_distribution<float> m_pitch_generator{0.9f, 1.1f};
+    std::uniform_int_distribution<int> m_sample_generator{0, NumSamples - 1};
 };
