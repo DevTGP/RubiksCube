@@ -27,16 +27,26 @@ protected:
     void LogicRotate(glm::vec3& rotation, int index);
     void Rotate(const std::vector<std::tuple<int, int, int>>& rot, const glm::vec3& rotation, int index);
 
+
+    void GetPickingRay(const glm::mat4& transformationMatrix, glm::vec3& startingPoint,
+                       glm::vec3& direction);
+    void GetMousePosition(double& xPos, double& yPos);
+
     std::map<int, bool> m_keyStates{};
     GLuint m_matricesUbo = 0;
     bool reversed = false;
     bool wasReversed = false;
     bool middle = false;
 
+    glm::mat4 viewProjectionMatrix{};
+
     bool isRotating = false;
     double rotationTime = 0.0;
 
     const double rotationDuration = 0.3;
+
+    double lastXPos, lastYPos;
+
 
     Music music{};
     Sound sound{};

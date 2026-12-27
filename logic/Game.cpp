@@ -99,6 +99,48 @@ glm::vec3 Game::GetRotationAxis(int index)
     return glm::vec3{0.0f};
 }
 
+void Game::GetPickingRay(const glm::mat4& transformationMatrix, glm::vec3& startingPoint,
+                         glm::vec3& direction)
+{
+    double xClip, yClip;
+    GetMousePosition(xClip, yClip);
+
+    auto nearPoint = glm::vec4(static_cast<float>(xClip), static_cast<float>(yClip), -0.999f, 1.0f);
+    auto farPoint = nearPoint;
+    farPoint.z *= -1.0f;
+
+    glm::mat4 inverse = glm::inverse(transformationMatrix);
+
+    nearPoint = inverse * nearPoint;
+    farPoint = inverse * farPoint;
+
+    nearPoint = nearPoint / nearPoint.w;
+    farPoint = farPoint / farPoint.w;
+
+    startingPoint = nearPoint;
+    direction = farPoint - nearPoint;
+
+    direction = glm::normalize(direction);
+}
+
+void Game::GetMousePosition(double& xPos, double& yPos)
+{
+    glfwGetCursorPos(m_window, &xPos, &yPos);
+
+    int windowX, windowY;
+    glfwGetFramebufferSize(m_window, &windowX, &windowY);
+
+    double xClipPos, yClipPos;
+    xClipPos = (xPos / static_cast<double>(windowX - 1) - 0.5) * 2.0;
+    yClipPos = -(yPos / static_cast<double>(windowY - 1) - 0.5) * 2.0;
+
+    // std::cout << "ScreenCoordinates : (" << xPos << ", " << yPos << ")\n";
+    // std::cout << "ClipCoordinates   : (" << xClipPos << ", " << yClipPos << ")\n";
+
+    xPos = xClipPos;
+    yPos = yClipPos;
+}
+
 void Game::Update(GLdouble deltaTime)
 {
     sound.Update(deltaTime);
@@ -139,6 +181,24 @@ void Game::Update(GLdouble deltaTime)
                                                     -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
                                                     glm::vec3(0.0f, 0.0f, 1.0f))) * m_cubeRotation;
     }
+    double xPos, yPos;
+    GetMousePosition(xPos, yPos);
+
+    if (glfwGetMouseButton(m_window, GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
+    {
+        float distance = 0.0f;
+        glm::vec2 a(xPos, yPos);
+        glm::vec2 b(lastXPos, lastYPos);
+        distance = length(a - b);
+        std::cout << distance << std::endl;
+
+        lastXPos = xPos;
+        lastYPos = yPos;
+
+        m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
+                                                    glm::radians(rotationSpeed) * distance,
+                                                    glm::vec3(0.0f, 0.0f, 1.0f))) * m_cubeRotation;
+    }
 
     if (isRotating)
     {
@@ -150,8 +210,9 @@ void Game::Update(GLdouble deltaTime)
                 for (int z : {0, 1, 2})
                 {
                     if (m_compoundCube[x][y][z]->isRotating)
-                        m_compoundCube[x][y][z]->UpdateAnimation(static_cast<float>(rotationTime / rotationDuration),
-                                                                 wasReversed);
+                        m_compoundCube[x][y][z]->UpdateAnimation(
+                            static_cast<float>(rotationTime / rotationDuration),
+                            wasReversed);
                 }
             }
         }
@@ -593,6 +654,7 @@ void Game::UpdateGlobalMatrix(const float aspectRatio)
         glm::inverse(glm::translate(glm::mat4(1.0f), m_cameraTranslation) * glm::mat4_cast(m_cameraOrientation));
 
     const glm::mat4 GLOBAL_MATRIX = PROJECTION_MATRIX * VIEW_MATRIX;
+    viewProjectionMatrix = GLOBAL_MATRIX;
 
     glBindBuffer(GL_UNIFORM_BUFFER, m_matricesUbo);
     glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(glm::mat4), glm::value_ptr(GLOBAL_MATRIX));
