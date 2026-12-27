@@ -30,7 +30,7 @@ void Sound::OverlapPlayback()
     CheckAlError();
 
     alSourcef(source, AL_PITCH, pitch * 0.8f);
-    alSourcef(source, AL_GAIN, volume);
+    alSourcef(source, AL_GAIN, volume * 1.5f);
     CheckAlError();
 
     alSourcePlay(source);
