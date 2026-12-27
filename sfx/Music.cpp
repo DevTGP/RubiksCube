@@ -26,37 +26,10 @@ void Music::SimplePlayback() const
 
 void Music::Initialize(GLFWwindow* window)
 {
-    // Preinit of all, variables with null.
-    m_device = nullptr;
-    m_context = nullptr;
-
     for (auto& source : m_music_sample) source = 0;
     for (auto& sample : m_music_source) sample = 0;
 
     m_basePitch = 1.0;
-
-
-    m_device = alcOpenDevice(nullptr);
-    if (m_device == nullptr)
-    {
-        std::cerr << "No audio device found\n";
-        return;
-    }
-
-    m_context = alcCreateContext(m_device, nullptr);
-    if (m_context == nullptr)
-    {
-        GetAlcError(m_device);
-        return;
-    }
-
-
-    if (alcMakeContextCurrent(m_context) == ALC_FALSE)
-    {
-        GetAlcError(m_device);
-        return;
-    }
-
 
     // Remove eventual old errors.
     alGetError();
@@ -93,9 +66,4 @@ void Music::ClearResources()
 {
     alDeleteSources(1, m_music_source);
     alDeleteBuffers(1, m_music_sample);
-    alcMakeContextCurrent(nullptr);
-    alcDestroyContext(m_context);
-    alcCloseDevice(m_device);
-    m_context = nullptr;
-    m_device = nullptr;
 }

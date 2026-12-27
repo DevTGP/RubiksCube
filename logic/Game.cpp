@@ -7,7 +7,7 @@
 Game::Game() : Application() {}
 
 
-void Game::Initialize([[maybe_unused]] GLFWwindow* window)
+void Game::Initialize(GLFWwindow* window)
 {
     m_window = window;
     constexpr GLuint MATRICES_BINDING = 0;
@@ -32,8 +32,33 @@ void Game::Initialize([[maybe_unused]] GLFWwindow* window)
             }
         }
     }
-    // music.Initialize(m_window);
+    music.Initialize(m_window);
     sound.Initialize(m_window);
+
+
+    m_audioDevice = alcOpenDevice(nullptr);
+    m_audioContext = alcCreateContext(m_audioDevice, nullptr);
+    alcMakeContextCurrent(m_audioContext);
+
+    m_audioDevice = alcOpenDevice(nullptr);
+    if (m_audioDevice == nullptr)
+    {
+        std::cerr << "No audio device found\n";
+        return;
+    }
+
+    m_audioContext = alcCreateContext(m_audioDevice, nullptr);
+    if (m_audioContext == nullptr)
+    {
+        SoundInterface::GetAlcError(m_audioDevice);
+        return;
+    }
+
+
+    if (alcMakeContextCurrent(m_audioContext) == ALC_FALSE)
+    {
+        SoundInterface::GetAlcError(m_audioDevice);
+    }
 }
 
 
@@ -85,9 +110,9 @@ void Game::Update(GLdouble deltaTime)
     {
         sound.OverlapPlayback();
     }
-    
+
     sound.Update(deltaTime);
-    // music.Update(deltaTime);
+    music.Update(deltaTime);
     if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS)
     {
         m_cubeRotation = glm::mat4_cast(glm::rotate(glm::quat{1.0f, 0.0f, 0.0f, 0.f},
@@ -369,7 +394,6 @@ void Game::Update(GLdouble deltaTime)
         LogicRotate(rotation, index);
         reversed = false;
         isRotating = true;
-        return;
     }
 }
 
@@ -564,8 +588,11 @@ bool Game::IsKeyPressed(const int key)
 void Game::ClearResources()
 {
     glDeleteBuffers(1, &m_matricesUbo);
-    // music.ClearResources();
+    music.ClearResources();
     sound.ClearResources();
+    alcMakeContextCurrent(nullptr);
+    alcDestroyContext(m_audioContext);
+    alcCloseDevice(m_audioDevice);
 }
 
 void Game::UpdateGlobalMatrix(const float aspectRatio)

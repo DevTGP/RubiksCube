@@ -38,8 +38,11 @@ protected:
 
     const double rotationDuration = 0.3;
 
-    // Music music{};
+    Music music{};
     Sound sound{};
+
+    ALCdevice* m_audioDevice = nullptr;
+    ALCcontext* m_audioContext = nullptr;
 
     float rotationSpeed = 75.0f;
     GLFWwindow* m_window = nullptr;

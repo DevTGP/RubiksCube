@@ -11,11 +11,7 @@ public:
     virtual void Update(double deltaTime) = 0;
     virtual void ClearResources() = 0;
 
-protected:
     float m_basePitch;
-
-    ALCdevice* m_device;
-    ALCcontext* m_context;
 
     // Load wav file
     static ALuint load_wav(const char* path);
