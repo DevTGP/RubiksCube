@@ -24,9 +24,11 @@ void Sound::OverlapPlayback()
 
     float pitch = m_pitch_generator(gen);
     float volume = m_volume_generator(gen);
+    
+    int i = static_cast<int>(m_sample_generator(gen) * 25.0f);
 
 
-    alSourcei(source, AL_BUFFER, static_cast<ALint>(m_samples[0]));
+    alSourcei(source, AL_BUFFER, i);
     CheckAlError();
 
     alSourcef(source, AL_PITCH, pitch);
@@ -78,7 +80,8 @@ void Sound::Initialize(GLFWwindow* window)
     CheckAlError();
     for (int i = 0; i < 25; i++)
     {
-        std::string a = "assets/sfx/sound/turn_" + std::to_string(i) + ".wav";
+        std::string a = "assets/sfx/sound/turn_" + std::to_string(i+1) + ".wav";
+        std::cout << a << std::endl;
         const char* p = a.c_str();
         m_samples[i] = load_wav(p);
     }

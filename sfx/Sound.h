@@ -31,4 +31,5 @@ private:
 
     std::uniform_real_distribution<float> m_volume_generator;
     std::uniform_real_distribution<float> m_pitch_generator;
+    std::uniform_real_distribution<float> m_sample_generator;
 };

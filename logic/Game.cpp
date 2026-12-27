@@ -33,6 +33,7 @@ void Game::Initialize([[maybe_unused]] GLFWwindow* window)
         }
     }
     music.Initialize(m_window);
+    sound.Initialize(m_window);
 }
 
 
@@ -80,6 +81,12 @@ glm::vec3 Game::GetRotationAxis(int index)
 
 void Game::Update(GLdouble deltaTime)
 {
+    if (IsKeyPressed(GLFW_KEY_SPACE))
+    {
+        sound.OverlapPlayback();
+    }
+    
+    sound.Update(deltaTime);
     music.Update(deltaTime);
     if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS)
     {
@@ -558,6 +565,7 @@ void Game::ClearResources()
 {
     glDeleteBuffers(1, &m_matricesUbo);
     music.ClearResources();
+    sound.ClearResources();
 }
 
 void Game::UpdateGlobalMatrix(const float aspectRatio)
