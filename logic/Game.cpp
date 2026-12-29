@@ -220,15 +220,19 @@ void Game::Update(GLdouble deltaTime)
     if (glfwGetMouseButton(m_window,GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
     {
         // GetPickingRay(viewProjectionMatrix, debugPosition, debugDirection);
-        debugDirection[0] = glm::vec3{-5.0f};
-        debugDirection[1] = glm::vec3{5.0f};
-        debugDirection[0] = m_cubeRotation * glm::vec4{debugDirection[0], 0.0f};
-        debugDirection[1] = m_cubeRotation * glm::vec4{debugDirection[1], 0.0f};
-
-        glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
-        glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugDirection.size(), debugDirection.data());
-        glBindBuffer(GL_ARRAY_BUFFER, 0);
+        // debugDirection[0] = glm::vec3{-5.0f};
+        // debugDirection[1] = glm::vec3{5.0f};
+        GetPickingRay(viewProjectionMatrix, debugPositionVec, debugDirectionVec);
+        // debugPositionVec = m_cubeRotation * glm::vec4{debugPositionVec, 0.0f};
+        // debugDirectionVec = m_cubeRotation * glm::vec4{debugDirectionVec, 0.0f};
+        debugDirectionVec = debugPositionVec + 20.0f * debugDirectionVec;
     }
+    debugDirection[0] = m_cubeRotation * glm::vec4{debugPositionVec, 0.0f};
+    debugDirection[1] = m_cubeRotation * glm::vec4{debugDirectionVec, 0.0f};
+
+    glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
+    glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugDirection.size(), debugDirection.data());
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     // ---
 

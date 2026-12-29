@@ -41,6 +41,9 @@ protected:
     std::vector<glm::vec3> debugDirection{};
     std::vector<glm::vec3> debugColor{};
 
+    glm::vec3 debugPositionVec{};
+    glm::vec3 debugDirectionVec{};
+
     GLuint vao;
     GLuint vbo[2];
     GLint m_transformLocation = 0;
