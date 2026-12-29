@@ -3,12 +3,46 @@
 #include <iostream>
 #include <variant>
 
+#include "util/ShaderUtil.h"
+
 
 Game::Game() : Application() {}
 
 
 void Game::Initialize(GLFWwindow* window)
 {
+    m_shaderProgram = ShaderUtil::CreateShaderProgram("assets/shader/vertex/default.glsl",
+                                                      "assets/shader/fragment/default.glsl");
+    m_transformLocation = glGetUniformLocation(m_shaderProgram, "transformation");
+
+
+    for (int _ : {0, 1})
+    {
+        debugDirection.push_back(glm::vec3{0.0f, 0.0f, 0.0f});
+        debugColor.push_back(glm::vec3{1.0f, 0.0f, 0.0f});
+    }
+
+    glGenVertexArrays(1, &vao);
+    glGenBuffers(2, vbo);
+
+    glBindVertexArray(vao);
+
+    glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * debugDirection.size(), debugDirection.data(),
+                 GL_DYNAMIC_DRAW);
+
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+    glEnableVertexAttribArray(0);
+
+    glBindBuffer(GL_ARRAY_BUFFER, vbo[1]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * debugColor.size(), debugColor.data(), GL_DYNAMIC_DRAW);
+
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+    glEnableVertexAttribArray(1);
+
+    glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
     m_window = window;
     constexpr GLuint MATRICES_BINDING = 0;
 
@@ -181,6 +215,23 @@ void Game::Update(GLdouble deltaTime)
                                                     -glm::radians(rotationSpeed) * static_cast<float>(deltaTime),
                                                     glm::vec3(0.0f, 0.0f, 1.0f))) * m_cubeRotation;
     }
+
+
+    if (glfwGetMouseButton(m_window,GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
+    {
+        // GetPickingRay(viewProjectionMatrix, debugPosition, debugDirection);
+        debugDirection[0] = glm::vec3{-5.0f};
+        debugDirection[1] = glm::vec3{5.0f};
+        debugDirection[0] = m_cubeRotation * glm::vec4{debugDirection[0], 0.0f};
+        debugDirection[1] = m_cubeRotation * glm::vec4{debugDirection[1], 0.0f};
+
+        glBindBuffer(GL_ARRAY_BUFFER, vbo[0]);
+        glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugDirection.size(), debugDirection.data());
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+    }
+
+    // ---
+
     double xPos, yPos;
     GetMousePosition(xPos, yPos);
 
@@ -193,7 +244,7 @@ void Game::Update(GLdouble deltaTime)
             glm::vec2 b(lastXPos, lastYPos);
             glm::vec2 direction = b - a;
             distance = length(direction);
-            std::cout << distance << std::endl;
+            // std::cout << distance << std::endl;
 
             lastXPos = xPos;
             lastYPos = yPos;
@@ -637,6 +688,17 @@ void Game::Render(GLfloat aspectRatio)
             }
         }
     }
+    glUseProgram(m_shaderProgram);
+    glBindVertexArray(vao);
+
+    glm::mat4 modelMatrix = glm::translate(glm::mat4(1.0f), glm::vec3{0.0f});
+
+    glUniformMatrix4fv(m_transformLocation, 1, GL_FALSE, glm::value_ptr(modelMatrix));
+    glLineWidth(5.0f);
+    glDrawArrays(GL_LINES, 0, 2);
+
+    glBindVertexArray(0);
+    glUseProgram(0);
 }
 
 bool Game::IsKeyPressed(const int key)
@@ -661,6 +723,10 @@ void Game::ClearResources()
     alcMakeContextCurrent(nullptr);
     alcDestroyContext(m_audioContext);
     alcCloseDevice(m_audioDevice);
+
+    glDeleteVertexArrays(1, &vao);
+    glDeleteBuffers(2, vbo);
+    glDeleteProgram(m_shaderProgram);
 }
 
 void Game::UpdateGlobalMatrix(const float aspectRatio)

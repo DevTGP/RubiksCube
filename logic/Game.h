@@ -38,6 +38,15 @@ protected:
     bool wasReversed = false;
     bool middle = false;
 
+    std::vector<glm::vec3> debugDirection{};
+    std::vector<glm::vec3> debugColor{};
+
+    GLuint vao;
+    GLuint vbo[2];
+    GLint m_transformLocation = 0;
+    GLuint m_shaderProgram = 0;
+
+
     glm::mat4 viewProjectionMatrix{};
 
     bool isRotating = false;
