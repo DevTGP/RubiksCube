@@ -55,12 +55,8 @@ void Game::Initialize(GLFWwindow* window)
         {
             for (int y : {-1, 1})
             {
-                glm::vec3 a{
-                    1 * static_cast<float>(x) * 1.5f, 1 * static_cast<float>(y) * 1.5f, -3.0f
-                };
-                glm::vec3 b{
-                    1 * static_cast<float>(x) * 1.5f, 1 * static_cast<float>(y) * 1.5f, 3.0f
-                };
+                glm::vec3 a{static_cast<float>(x) * 1.5f, static_cast<float>(y) * 1.5f, -3.0f};
+                glm::vec3 b{static_cast<float>(x) * 1.5f, static_cast<float>(y) * 1.5f, 3.0f};
 
                 glm::vec3 rot{0.0f};
                 rot[i] = 1.0f;
@@ -100,6 +96,45 @@ void Game::Initialize(GLFWwindow* window)
 
     glBindVertexArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+    // debugPoints
+
+    m_shaderProgramDebugPoints = ShaderUtil::CreateShaderProgram("assets/shader/vertex/default.glsl",
+                                                                 "assets/shader/fragment/default.glsl");
+    m_transformLocationDebugPoints = glGetUniformLocation(m_shaderProgramDebugPoints, "transformation");
+
+
+    for (int _ : {0, 1, 2, 3, 4, 5})
+    {
+        glm::vec3 a{1.8f};
+        debugPointsBase.push_back(a);
+        debugPoints.push_back(a);
+        debugPointsColor.push_back(glm::vec3{1.0f, 0.0f, 1.0f});
+    }
+
+    glGenVertexArrays(1, &vaoDebugPoints);
+    glGenBuffers(2, vboDebugPoints);
+
+    glBindVertexArray(vaoDebugPoints);
+
+    glBindBuffer(GL_ARRAY_BUFFER, vboDebugPoints[0]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * debugPoints.size(), debugPoints.data(),
+                 GL_DYNAMIC_DRAW);
+
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+    glEnableVertexAttribArray(0);
+
+    glBindBuffer(GL_ARRAY_BUFFER, vboDebugPoints[1]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * debugPointsColor.size(), debugPointsColor.data(),
+                 GL_DYNAMIC_DRAW);
+
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+    glEnableVertexAttribArray(1);
+
+    glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+    // --
 
     m_window = window;
     constexpr GLuint MATRICES_BINDING = 0;
@@ -305,6 +340,20 @@ void Game::Update(GLdouble deltaTime)
 
     glBindBuffer(GL_ARRAY_BUFFER, vboDebugLines[0]);
     glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugLines.size(), debugLines.data());
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+    // ---
+
+    debugPoints.clear();
+    for (int i = 0; i < 6; ++i)
+    {
+        glm::vec3 a = m_cubeRotation * glm::vec4{debugPointsBase[i], 0.0f};
+
+        debugPoints.push_back(a);
+    }
+
+    glBindBuffer(GL_ARRAY_BUFFER, vboDebugPoints[0]);
+    glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugPoints.size(), debugPoints.data());
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     // ---
@@ -789,6 +838,20 @@ void Game::Render(GLfloat aspectRatio)
     glUniformMatrix4fv(m_transformLocationDebugLines, 1, GL_FALSE, glm::value_ptr(modelMatrix));
     glLineWidth(3.0f);
     glDrawArrays(GL_LINES, 0, 24);
+
+    glBindVertexArray(0);
+    glUseProgram(0);
+
+    // debug points
+
+    glUseProgram(m_shaderProgramDebugPoints);
+    glBindVertexArray(vaoDebugPoints);
+
+    modelMatrix = glm::translate(glm::mat4(1.0f), glm::vec3{0.0f});
+
+    glUniformMatrix4fv(m_transformLocationDebugPoints, 1, GL_FALSE, glm::value_ptr(modelMatrix));
+    glPointSize(10.0f);
+    glDrawArrays(GL_POINTS, 0, 6);
 
     glBindVertexArray(0);
     glUseProgram(0);

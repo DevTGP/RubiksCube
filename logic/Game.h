@@ -49,6 +49,8 @@ protected:
     GLint m_transformLocation = 0;
     GLuint m_shaderProgram = 0;
 
+    // --
+
     std::vector<glm::vec3> debugLinesBase{};
     std::vector<glm::vec3> debugLines{};
     std::vector<glm::vec3> debugLinesColor{};
@@ -58,6 +60,18 @@ protected:
     GLint m_transformLocationDebugLines = 0;
     GLuint m_shaderProgramDebugLines = 0;
 
+    // --
+
+    std::vector<glm::vec3> debugPointsBase{};
+    std::vector<glm::vec3> debugPoints{};
+    std::vector<glm::vec3> debugPointsColor{};
+
+    GLuint vaoDebugPoints;
+    GLuint vboDebugPoints[2];
+    GLint m_transformLocationDebugPoints = 0;
+    GLuint m_shaderProgramDebugPoints = 0;
+
+    // --
 
     glm::mat4 viewProjectionMatrix{};
 
