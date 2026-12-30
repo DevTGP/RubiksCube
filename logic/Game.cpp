@@ -77,21 +77,18 @@ void Game::Initialize(GLFWwindow* window)
     }
 
     // --
-    for (int i : {0, 1, 2})
+    for (int i : {0, 2, 1})
     {
         for (int x : {-1, 1})
         {
-            glm::vec3 a{static_cast<float>(x) * -1.5f, 5.0f, 5.0f};
-            glm::vec3 b{static_cast<float>(x) * 1.5f, 5.0f, 5.0f};
+            glm::vec3 a{static_cast<float>(x) * 1.5f, 5.0f, 5.0f};
 
             glm::vec3 rot{0.0f};
             rot[i] = 1.0f;
 
             a = glm::rotate(glm::mat4{1.0f}, glm::radians(90.0f), rot) * glm::vec4{a, 0.0f};
-            b = glm::rotate(glm::mat4{1.0f}, glm::radians(90.0f), rot) * glm::vec4{b, 0.0f};
 
             layers.push_back(a * 2.0f / 3.0f * m_multiplier + a / 3.0f);
-            layers.push_back(b * 2.0f / 3.0f * m_multiplier + b / 3.0f);
         }
     }
 
@@ -379,7 +376,8 @@ void Game::Update(GLdouble deltaTime)
         a = m_cubeRotation * glm::vec4{a, 0.0f};
 
         debugPoints.push_back(a);
-        std::cout << a.x << ", " << a.y << ", " << a.z << std::endl;
+        // std::cout << a.x << ", " << a.y << ", " << a.z << std::endl;
+        // std::cout << layers[i].x << ", " << layers[i].y << ", " << layers[i].z << std::endl;
     }
     std::cout << std::endl;
 
