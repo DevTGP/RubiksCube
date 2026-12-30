@@ -365,6 +365,7 @@ void Game::Update(GLdouble deltaTime)
     debugPoints.clear();
     for (int i = 0; i < 6; ++i)
     {
+        debugPointsColor[i] = glm::vec3{1.0f, 0.0f, 1.0f};
         glm::vec3 a = m_cubeRotation * glm::vec4{debugPointsBase[i], 0.0f};
         int index = static_cast<int>(floor(static_cast<float>(i) / 2.0f));
 
@@ -379,11 +380,44 @@ void Game::Update(GLdouble deltaTime)
         // std::cout << a.x << ", " << a.y << ", " << a.z << std::endl;
         // std::cout << layers[i].x << ", " << layers[i].y << ", " << layers[i].z << std::endl;
     }
-    std::cout << std::endl;
+
+    float distance = 1000000000.0f;
+    int index = -1;
+    int counter = 0;
+    float border = 1.6f * 1.001f;
+
+    for (auto vec : debugPoints)
+    {
+        glm::vec3 a{vec - m_cameraTranslation};
+        glm::vec3 temp = glm::inverse(m_cubeRotation) * glm::vec4{vec, 0.0f};
+        // std::cout << temp.x << ", " << temp.y << ", " << temp.z << std::endl;
+
+        if (temp.x <= border && temp.x >= -border)
+            if (temp.y <= border && temp.y >= -border)
+                if (temp.z <= border && temp.z >= -border)
+                    if (distance > glm::length(a))
+                    {
+                        distance = glm::length(a);
+                        index = counter;
+                    }
+
+        counter++;
+    }
 
     glBindBuffer(GL_ARRAY_BUFFER, vboDebugPoints[0]);
     glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugPoints.size(), debugPoints.data());
     glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+    if (glfwGetMouseButton(m_window, GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
+    {
+        std::cout << index << std::endl;
+        if (index != -1)
+            debugPointsColor[index] = glm::vec3{0.0f, 1.0f, 1.0f};
+
+        glBindBuffer(GL_ARRAY_BUFFER, vboDebugPoints[1]);
+        glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugPointsColor.size(), debugPointsColor.data());
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
+    }
 
     // ---
 
@@ -879,7 +913,7 @@ void Game::Render(GLfloat aspectRatio)
     modelMatrix = glm::translate(glm::mat4(1.0f), glm::vec3{0.0f});
 
     glUniformMatrix4fv(m_transformLocationDebugPoints, 1, GL_FALSE, glm::value_ptr(modelMatrix));
-    glPointSize(10.0f);
+    glPointSize(25.0f);
     glDrawArrays(GL_POINTS, 0, 6);
 
     glBindVertexArray(0);
