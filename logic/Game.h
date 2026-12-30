@@ -49,6 +49,15 @@ protected:
     GLint m_transformLocation = 0;
     GLuint m_shaderProgram = 0;
 
+    std::vector<glm::vec3> debugLinesBase{};
+    std::vector<glm::vec3> debugLines{};
+    std::vector<glm::vec3> debugLinesColor{};
+
+    GLuint vaoDebugLines;
+    GLuint vboDebugLines[2];
+    GLint m_transformLocationDebugLines = 0;
+    GLuint m_shaderProgramDebugLines = 0;
+
 
     glm::mat4 viewProjectionMatrix{};
 
@@ -59,6 +68,8 @@ protected:
 
     double lastXPos, lastYPos;
     bool wasClicked = false;
+
+    float m_multiplier = 1.1f;
 
 
     Music music{};
