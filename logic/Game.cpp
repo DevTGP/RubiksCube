@@ -219,13 +219,14 @@ void Game::Update(GLdouble deltaTime)
 
     if (glfwGetMouseButton(m_window,GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
     {
-        // GetPickingRay(viewProjectionMatrix, debugPosition, debugDirection);
-        // debugDirection[0] = glm::vec3{-5.0f};
-        // debugDirection[1] = glm::vec3{5.0f};
         GetPickingRay(viewProjectionMatrix, debugPositionVec, debugDirectionVec);
-        // debugPositionVec = m_cubeRotation * glm::vec4{debugPositionVec, 0.0f};
-        // debugDirectionVec = m_cubeRotation * glm::vec4{debugDirectionVec, 0.0f};
+        debugPositionVec = glm::inverse(m_cubeRotation) * glm::vec4{debugPositionVec, 1.0f};
+        debugDirectionVec = glm::normalize(glm::inverse(m_cubeRotation) * glm::vec4{debugDirectionVec, 1.0f});
         debugDirectionVec = debugPositionVec + 20.0f * debugDirectionVec;
+
+        // std::cout << debugPositionVec.x << ", " << debugPositionVec.y << ", " << debugPositionVec.z << std::endl;
+        // std::cout << debugDirectionVec.x << ", " << debugDirectionVec.y << ", " << debugDirectionVec.z << "\n" <<
+        // std::endl;
     }
     debugDirection[0] = m_cubeRotation * glm::vec4{debugPositionVec, 0.0f};
     debugDirection[1] = m_cubeRotation * glm::vec4{debugDirectionVec, 0.0f};
