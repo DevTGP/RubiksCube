@@ -62,6 +62,8 @@ protected:
 
     // --
 
+    std::vector<glm::vec3> layers{};
+
     std::vector<glm::vec3> debugPointsBase{};
     std::vector<glm::vec3> debugPoints{};
     std::vector<glm::vec3> debugPointsColor{};
