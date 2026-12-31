@@ -469,6 +469,34 @@ void Game::Update(GLdouble deltaTime)
     }
     // ---
 
+    if (!mouseLock)
+    {
+        double xClip, yClip;
+        GetMousePosition(xClip, yClip);
+        lockedPosition = glm::vec2(xClip, yClip);
+    }
+
+    double xClip, yClip;
+    GetMousePosition(xClip, yClip);
+    currentPosition = glm::vec2(xClip, yClip);
+
+    glm::vec2 direction = currentPosition - lockedPosition;
+    float mouseDistance = glm::length(direction);
+
+    if (mouseDistance >= lockDistance)
+    {
+        rotationChosen = true;
+    }
+    // std::cout << mouseDistance << std::endl;
+    // std::cout << direction.x << ", " << direction.y << std::endl;
+
+    if (rotationChosen)
+    {
+        
+    }
+
+    // ---
+
     double xPos, yPos;
     GetMousePosition(xPos, yPos);
 

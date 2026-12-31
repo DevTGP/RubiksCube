@@ -76,6 +76,12 @@ protected:
     // --
 
     bool mouseLock = false;
+    glm::vec2 lockedPosition{};
+    glm::vec2 currentPosition{};
+    glm::vec2 lockedAxis{};
+    float lockDistance = 0.05f;
+    bool rotationChosen = false;
+
 
     glm::mat4 viewProjectionMatrix{};
 
