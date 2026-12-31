@@ -25,6 +25,7 @@ public:
     glm::quat m_orientation{1.0f, 0.0f, 0.0f, 0.0f};
     glm::quat m_orientationStart{1.0f, 0.0f, 0.0f, 0.0f};
     glm::quat m_orientationEnd{1.0f, 0.0f, 0.0f, 0.0f};
+    glm::quat m_orientationMid{1.0f, 0.0f, 0.0f, 0.0f};
 
     float translationVectorLength = 0.0f;
     glm::vec3 rotationPoint{0.0};
