@@ -498,10 +498,19 @@ void Game::Update(GLdouble deltaTime)
     float mouseDistance = glm::length(direction);
 
     float delta = 0.0f;
-
-    if (!lockAxis && mouseDistance >= lockDistance)
+    if (!lockAxis && mouseDistance >= lockDistance && isCubeHit)
     {
-        lockedAxis = glm::vec3{1.0f, 0.0f, 0.0f};
+        auto axisRotation = std::vector<glm::vec3>{
+            glm::vec3{0.0f, 0.0f, 1.0f},
+            glm::vec3{0.0f, 0.0f, -1.0f},
+            glm::vec3{0.0f},
+            glm::vec3{0.0f},
+            glm::vec3{1.0f, 0.0f, 0.0f},
+            glm::vec3{-1.0f, 0.0f, 0.0f},
+        };
+        // std::cout << index << std::endl;
+
+        lockedAxis = axisRotation[index];
 
         if (abs(direction.x) > abs(direction.y))
         {
@@ -512,7 +521,7 @@ void Game::Update(GLdouble deltaTime)
 
     if (lockAxis)
     {
-        if (lockedAxis.x != 0.0f)
+        if (lockedAxis.x != 0.0f || lockedAxis.z != 0.0f)
         {
             delta = direction.y;
         }
