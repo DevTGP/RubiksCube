@@ -471,6 +471,13 @@ void Game::Update(GLdouble deltaTime)
         mouseLock = false;
         rotationChosen = false;
         isCubeHit = false;
+        for (int x : {0, 1, 2})
+            for (int y : {0, 1, 2})
+                for (int z : {0, 1, 2})
+                {
+                    m_compoundCube[x][y][z]->m_translation = m_compoundCube[x][y][z]->m_translationStart;
+                    m_compoundCube[x][y][z]->m_orientation = m_compoundCube[x][y][z]->m_orientationStart;
+                }
     }
     // ---
 

@@ -99,8 +99,8 @@ void CubieRenderer::UpdateMouseAnimation(float value, bool isReverse)
     // m_orientation = m_orientationStart + value * (m_orientationEnd - m_orientationStart);
     m_orientation = m_orientationMid * m_orientationStart;
     m_orientation = glm::normalize(m_orientation);
-    glm::vec3 a = m_translationStart - rotationPoint;
-    std::cout << a.x << ", " << a.y << ", " << a.z << std::endl;
+    // glm::vec3 a = m_translationStart - rotationPoint;
+    // std::cout << a.x << ", " << a.y << ", " << a.z << std::endl;
     m_translation = (m_translationStart - rotationPoint) * glm::inverse(m_orientationMid) + rotationPoint;
 }
 
