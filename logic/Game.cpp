@@ -485,6 +485,23 @@ void Game::Update(GLdouble deltaTime)
 
     if (mouseDistance >= lockDistance)
     {
+        if (!rotationChosen)
+        {
+            for (int x : {0, 1, 2})
+                for (int y : {0, 1, 2})
+                    for (int z : {0, 1, 2})
+                    {
+                        if (x == 2)
+                        {
+                            m_compoundCube[x][y][z]->rotationPoint = glm::vec3{1.0f, 0.0f, 0.0f};
+
+                            m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientation;
+                            m_compoundCube[x][y][z]->m_orientationEnd = glm::rotate(
+                                glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(-90.0f) * direction.y,
+                                glm::vec3{1.0f, 0.0f, 0.0f});
+                        }
+                    }
+        }
         rotationChosen = true;
     }
     // std::cout << mouseDistance << std::endl;
@@ -492,7 +509,18 @@ void Game::Update(GLdouble deltaTime)
 
     if (rotationChosen)
     {
-        
+        for (int x : {0, 1, 2})
+            for (int y : {0, 1, 2})
+                for (int z : {0, 1, 2})
+                {
+                    if (x == 2)
+                    {
+                        m_compoundCube[x][y][z]->m_orientationEnd = glm::rotate(
+                            glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(-90.0f) * direction.y,
+                            glm::vec3{1.0f, 0.0f, 0.0f});
+                        m_compoundCube[x][y][z]->UpdateMouseAnimation(direction.y, false);
+                    }
+                }
     }
 
     // ---

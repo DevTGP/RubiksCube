@@ -17,6 +17,7 @@ public:
     void CreateMesh();
 
     void UpdateAnimation(float value, bool isReverse);
+    void UpdateMouseAnimation(float value, bool isReverse);
 
     glm::vec3 m_translation{0.0f};
     glm::vec3 m_translationStart{0.0f};
