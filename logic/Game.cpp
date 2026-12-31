@@ -495,6 +495,8 @@ void Game::Update(GLdouble deltaTime)
     glm::vec2 direction = currentPosition - lockedPosition;
     float mouseDistance = glm::length(direction);
 
+    auto mouseRotationAxis = glm::vec3{1.0f, 0.0f, 0.0f};
+
     if (mouseDistance >= lockDistance && isCubeHit)
     {
         if (!rotationChosen)
@@ -503,13 +505,13 @@ void Game::Update(GLdouble deltaTime)
                 for (int y : {0, 1, 2})
                     for (int z : {0, 1, 2})
                     {
-                        m_compoundCube[x][y][z]->rotationPoint = glm::vec3{1.0f, 0.0f, 0.0f};
+                        m_compoundCube[x][y][z]->rotationPoint = mouseRotationAxis;
                         m_compoundCube[x][y][z]->m_translationStart = m_compoundCube[x][y][z]->m_translation;
 
                         m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientation;
                         m_compoundCube[x][y][z]->m_orientationMid = glm::rotate(
                             glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(-90.0f) * direction.y,
-                            glm::vec3{1.0f, 0.0f, 0.0f});
+                            mouseRotationAxis);
                     }
             rotationChosen = true;
         }
@@ -527,7 +529,7 @@ void Game::Update(GLdouble deltaTime)
                     {
                         m_compoundCube[x][y][z]->m_orientationMid = glm::rotate(
                             glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(-90.0f) * direction.y,
-                            glm::vec3{1.0f, 0.0f, 0.0f});
+                            mouseRotationAxis);
                         m_compoundCube[x][y][z]->UpdateMouseAnimation(-direction.y, false);
                     }
                 }
