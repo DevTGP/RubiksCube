@@ -418,7 +418,10 @@ void Game::Update(GLdouble deltaTime)
         mouseLock = true;
         // std::cout << index << std::endl;
         if (index != -1)
+        {
             debugPointsColor[index] = glm::vec3{0.0f, 1.0f, 1.0f};
+            isCubeHit = true;
+        }
 
         glBindBuffer(GL_ARRAY_BUFFER, vboDebugPoints[1]);
         glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugPointsColor.size(), debugPointsColor.data());
@@ -466,6 +469,8 @@ void Game::Update(GLdouble deltaTime)
     else
     {
         mouseLock = false;
+        rotationChosen = false;
+        isCubeHit = false;
     }
     // ---
 
@@ -483,7 +488,7 @@ void Game::Update(GLdouble deltaTime)
     glm::vec2 direction = currentPosition - lockedPosition;
     float mouseDistance = glm::length(direction);
 
-    if (mouseDistance >= lockDistance)
+    if (mouseDistance >= lockDistance && isCubeHit)
     {
         if (!rotationChosen)
         {
@@ -491,15 +496,13 @@ void Game::Update(GLdouble deltaTime)
                 for (int y : {0, 1, 2})
                     for (int z : {0, 1, 2})
                     {
-                        if (x == 2)
-                        {
-                            m_compoundCube[x][y][z]->rotationPoint = glm::vec3{1.0f, 0.0f, 0.0f};
+                        m_compoundCube[x][y][z]->rotationPoint = glm::vec3{1.0f, 0.0f, 0.0f};
+                        m_compoundCube[x][y][z]->m_translationStart = m_compoundCube[x][y][z]->m_translation;
 
-                            m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientation;
-                            m_compoundCube[x][y][z]->m_orientationMid = glm::rotate(
-                                glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(-90.0f) * direction.y,
-                                glm::vec3{1.0f, 0.0f, 0.0f});
-                        }
+                        m_compoundCube[x][y][z]->m_orientationStart = m_compoundCube[x][y][z]->m_orientation;
+                        m_compoundCube[x][y][z]->m_orientationMid = glm::rotate(
+                            glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(-90.0f) * direction.y,
+                            glm::vec3{1.0f, 0.0f, 0.0f});
                     }
             rotationChosen = true;
         }
@@ -507,7 +510,7 @@ void Game::Update(GLdouble deltaTime)
     // std::cout << mouseDistance << std::endl;
     // std::cout << direction.x << ", " << direction.y << std::endl;
 
-    if (rotationChosen)
+    if (rotationChosen && isCubeHit)
     {
         for (int x : {0, 1, 2})
             for (int y : {0, 1, 2})
@@ -518,7 +521,7 @@ void Game::Update(GLdouble deltaTime)
                         m_compoundCube[x][y][z]->m_orientationMid = glm::rotate(
                             glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(-90.0f) * direction.y,
                             glm::vec3{1.0f, 0.0f, 0.0f});
-                        m_compoundCube[x][y][z]->UpdateMouseAnimation(direction.y, false);
+                        m_compoundCube[x][y][z]->UpdateMouseAnimation(-direction.y, false);
                     }
                 }
     }

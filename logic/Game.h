@@ -81,6 +81,7 @@ protected:
     glm::vec2 lockedAxis{};
     float lockDistance = 0.05f;
     bool rotationChosen = false;
+    bool isCubeHit = false;
 
 
     glm::mat4 viewProjectionMatrix{};
