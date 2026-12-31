@@ -78,10 +78,11 @@ protected:
     bool mouseLock = false;
     glm::vec2 lockedPosition{};
     glm::vec2 currentPosition{};
-    glm::vec2 lockedAxis{};
+    glm::vec3 lockedAxis{};
     float lockDistance = 0.05f;
     bool rotationChosen = false;
     bool isCubeHit = false;
+    bool lockAxis = false;
 
 
     glm::mat4 viewProjectionMatrix{};
