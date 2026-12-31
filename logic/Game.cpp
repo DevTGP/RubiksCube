@@ -94,6 +94,9 @@ void Game::Initialize(GLFWwindow* window)
 
     // --
 
+
+    // --
+
     glGenVertexArrays(1, &vaoDebugLines);
     glGenBuffers(2, vboDebugLines);
 
@@ -410,15 +413,53 @@ void Game::Update(GLdouble deltaTime)
 
     if (glfwGetMouseButton(m_window, GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
     {
-        std::cout << index << std::endl;
+        // std::cout << index << std::endl;
         if (index != -1)
             debugPointsColor[index] = glm::vec3{0.0f, 1.0f, 1.0f};
 
         glBindBuffer(GL_ARRAY_BUFFER, vboDebugPoints[1]);
         glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugPointsColor.size(), debugPointsColor.data());
         glBindBuffer(GL_ARRAY_BUFFER, 0);
-    }
 
+        // --- find hit piece
+
+        if (index != -1)
+        {
+            float outerBorder = 1.6f * 1.001f;
+            float innerBorder = 0.5f * 1.001f;
+
+            int indexX = -1;
+            int indexY = -1;
+            int indexZ = -1;
+
+            glm::vec3 temp = glm::inverse(m_cubeRotation) * glm::vec4{debugPoints[index], 0.0f};;
+            int axis = static_cast<int>(static_cast<float>(index) / 2.0f);
+
+            if (temp.x >= -outerBorder && temp.x <= -innerBorder)
+                indexX = 0;
+            if (temp.x >= -innerBorder && temp.x <= innerBorder)
+                indexX = 1;
+            if (temp.x >= innerBorder && temp.x <= outerBorder)
+                indexX = 2;
+
+            if (temp.y >= -outerBorder && temp.y <= -innerBorder)
+                indexY = 0;
+            if (temp.y >= -innerBorder && temp.y <= innerBorder)
+                indexY = 1;
+            if (temp.y >= innerBorder && temp.y <= outerBorder)
+                indexY = 2;
+
+            if (temp.z >= -outerBorder && temp.z <= -innerBorder)
+                indexZ = 0;
+            if (temp.z >= -innerBorder && temp.z <= innerBorder)
+                indexZ = 1;
+            if (temp.z >= innerBorder && temp.z <= outerBorder)
+                indexZ = 2;
+
+            // std::cout << indexX << ", " << indexY << ", " << indexZ << std::endl;
+            // m_compoundCube[indexX][indexY][indexZ]->m_translation = glm::vec3{10.0f};
+        }
+    }
     // ---
 
     double xPos, yPos;
