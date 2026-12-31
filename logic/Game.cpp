@@ -330,17 +330,19 @@ void Game::Update(GLdouble deltaTime)
                                                     glm::vec3(0.0f, 0.0f, 1.0f))) * m_cubeRotation;
     }
 
-
-    if (glfwGetMouseButton(m_window,GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
+    if (!mouseLock)
     {
-        GetPickingRay(viewProjectionMatrix, debugPositionVec, debugDirectionVec);
-        debugPositionVec = glm::inverse(m_cubeRotation) * glm::vec4{debugPositionVec, 1.0f};
-        debugDirectionVec = glm::normalize(glm::inverse(m_cubeRotation) * glm::vec4{debugDirectionVec, 1.0f});
-        debugDirectionVec = debugPositionVec + 20.0f * debugDirectionVec;
+        if (glfwGetMouseButton(m_window,GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
+        {
+            GetPickingRay(viewProjectionMatrix, debugPositionVec, debugDirectionVec);
+            debugPositionVec = glm::inverse(m_cubeRotation) * glm::vec4{debugPositionVec, 1.0f};
+            debugDirectionVec = glm::normalize(glm::inverse(m_cubeRotation) * glm::vec4{debugDirectionVec, 1.0f});
+            debugDirectionVec = debugPositionVec + 20.0f * debugDirectionVec;
 
-        // std::cout << debugPositionVec.x << ", " << debugPositionVec.y << ", " << debugPositionVec.z << std::endl;
-        // std::cout << debugDirectionVec.x << ", " << debugDirectionVec.y << ", " << debugDirectionVec.z << "\n" <<
-        // std::endl;
+            // std::cout << debugPositionVec.x << ", " << debugPositionVec.y << ", " << debugPositionVec.z << std::endl;
+            // std::cout << debugDirectionVec.x << ", " << debugDirectionVec.y << ", " << debugDirectionVec.z << "\n" <<
+            // std::endl;
+        }
     }
     debugDirection[0] = m_cubeRotation * glm::vec4{debugPositionVec, 0.0f};
     debugDirection[1] = m_cubeRotation * glm::vec4{debugDirectionVec, 0.0f};
@@ -413,6 +415,7 @@ void Game::Update(GLdouble deltaTime)
 
     if (glfwGetMouseButton(m_window, GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
     {
+        mouseLock = true;
         // std::cout << index << std::endl;
         if (index != -1)
             debugPointsColor[index] = glm::vec3{0.0f, 1.0f, 1.0f};
@@ -459,6 +462,10 @@ void Game::Update(GLdouble deltaTime)
             // std::cout << indexX << ", " << indexY << ", " << indexZ << std::endl;
             // m_compoundCube[indexX][indexY][indexZ]->m_translation = glm::vec3{10.0f};
         }
+    }
+    else
+    {
+        mouseLock = false;
     }
     // ---
 

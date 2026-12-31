@@ -75,6 +75,8 @@ protected:
 
     // --
 
+    bool mouseLock = false;
+
     glm::mat4 viewProjectionMatrix{};
 
     bool isRotating = false;
