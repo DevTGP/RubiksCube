@@ -413,6 +413,12 @@ void Game::Update(GLdouble deltaTime)
     glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(glm::vec3) * debugPoints.size(), debugPoints.data());
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
+
+    int indexX = -1;
+    int indexY = -1;
+    int indexZ = -1;
+    int axis = static_cast<int>(static_cast<float>(index) / 2.0f);
+
     if (glfwGetMouseButton(m_window, GLFW_MOUSE_BUTTON_1) == GLFW_PRESS)
     {
         mouseLock = true;
@@ -434,12 +440,7 @@ void Game::Update(GLdouble deltaTime)
             float outerBorder = 1.6f * 1.001f;
             float innerBorder = 0.5f * 1.001f;
 
-            int indexX = -1;
-            int indexY = -1;
-            int indexZ = -1;
-
             glm::vec3 temp = glm::inverse(m_cubeRotation) * glm::vec4{debugPoints[index], 0.0f};;
-            int axis = static_cast<int>(static_cast<float>(index) / 2.0f);
 
             if (temp.x >= -outerBorder && temp.x <= -innerBorder)
                 indexX = 0;
@@ -519,19 +520,30 @@ void Game::Update(GLdouble deltaTime)
     // std::cout << mouseDistance << std::endl;
     // std::cout << direction.x << ", " << direction.y << std::endl;
 
+    std::cout << indexX << ", " << indexY << ", " << indexZ << std::endl;
+
     if (rotationChosen && isCubeHit)
     {
         for (int x : {0, 1, 2})
             for (int y : {0, 1, 2})
                 for (int z : {0, 1, 2})
                 {
-                    if (x == 2)
+                    if (mouseRotationAxis.x != 0.0f)
                     {
-                        m_compoundCube[x][y][z]->m_orientationMid = glm::rotate(
-                            glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(-90.0f) * direction.y,
-                            mouseRotationAxis);
-                        m_compoundCube[x][y][z]->UpdateMouseAnimation(-direction.y, false);
+                        if (indexX != x) continue;
                     }
+                    if (mouseRotationAxis.y != 0.0f)
+                    {
+                        if (indexY != y) continue;
+                    }
+                    if (mouseRotationAxis.z != 0.0f)
+                    {
+                        if (indexZ != z) continue;
+                    }
+                    m_compoundCube[x][y][z]->m_orientationMid = glm::rotate(
+                        glm::quat{1.0f, 0.0f, 0.0f, 0.f}, glm::radians(-90.0f) * direction.y,
+                        mouseRotationAxis);
+                    m_compoundCube[x][y][z]->UpdateMouseAnimation(-direction.y, false);
                 }
     }
 
